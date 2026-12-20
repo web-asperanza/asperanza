@@ -845,7 +845,7 @@ html:has(.viewer[open]){overflow:hidden}
 </style><link rel="stylesheet" href="../assets/navigation.css">
 <link rel="stylesheet" href="../assets/contact.css">
 <link rel="stylesheet" href="../assets/rhythm.css">
-<link rel="stylesheet" href="../assets/finish.css?v=6">
+<link rel="stylesheet" href="../assets/finish.css?v=7">
 <style>[data-az-pending]:not(:focus-within){opacity:0}</style>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
@@ -858,7 +858,8 @@ html:has(.viewer[open]){overflow:hidden}
 <a href="/#editions" style="--i:1"><span class="n" aria-hidden="true">02</span><span class="tw"><span class="t" data-t="Editions">Editions</span></span></a>
 <a href="/entrepreneurs/" style="--i:2"><span class="n" aria-hidden="true">03</span><span class="tw"><span class="t" data-t="Entrepreneur">Entrepreneur</span></span></a>
 <a href="/guidelines" style="--i:3"><span class="n" aria-hidden="true">04</span><span class="tw"><span class="t" data-t="Rules and Guidelines">Rules and Guidelines</span></span></a>
-<a href="https://mesmampadcollege.edu.in/" target="_blank" rel="noopener noreferrer" style="--i:4"><span class="n" aria-hidden="true">05</span><span class="tw"><span class="t" data-t="MES Mampad College ↗">MES Mampad College ↗</span></span></a>
+<a href="/commerce/" style="--i:4"><span class="n" aria-hidden="true">05</span><span class="tw"><span class="t" data-t="Commerce">Commerce</span></span></a>
+<a href="https://mesmampadcollege.edu.in/" target="_blank" rel="noopener noreferrer" style="--i:5"><span class="n" aria-hidden="true">06</span><span class="tw"><span class="t" data-t="MES Mampad College ↗">MES Mampad College ↗</span></span></a>
 </nav><button aria-controls="main-navigation" aria-expanded="false" aria-label="Menu" class="menu-toggle" type="button"><span class="mt-bars" aria-hidden="true"><i></i><i></i></span><span class="mt-label" aria-hidden="true"><b>Menu</b><b>Close</b></span></button></div><span class="hd-progress" aria-hidden="true"></span></header>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="page-title">
@@ -985,5 +986,5 @@ const cover=document.querySelector('.cover .shot')
 if(cover)new MutationObserver(()=>{let img=cover.querySelector('img:not([aria-hidden])');if(img)mat(img)}).observe(cover,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-hidden']})
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)mat(e.target)},true)
 document.querySelectorAll('.shot img,.focus-frame img').forEach(mat)
-})();</script><script src="../assets/navigation.js?v=5" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
+})();</script><script src="../assets/navigation.js?v=6" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
 </html>

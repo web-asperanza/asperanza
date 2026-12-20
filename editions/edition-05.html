@@ -376,11 +376,38 @@ main h2 { font-size: var(--site-heading); line-height: 1.06; }
 <link rel="stylesheet" href="../assets/navigation.css">
 <link rel="stylesheet" href="../assets/contact.css">
 <link rel="stylesheet" href="../assets/rhythm.css">
-<link rel="stylesheet" href="../assets/finish.css?v=6">
+<link rel="stylesheet" href="../assets/finish.css?v=7">
 <style>[data-az-pending]:not(:focus-within){opacity:0}</style>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<style>
+#main .heading h2,#main #thanks-title{text-wrap:balance;letter-spacing:-.045em;font-weight:550}
+#main h2[data-label]::before{letter-spacing:.12em;margin-bottom:14px}
+#main .heading>p{text-wrap:pretty;line-height:1.58}
+#main #guests .guest-copy,#main #makers .maker-copy,#main .faculty-card>div{width:100%;padding:0 3px;text-align:center!important;align-self:center;box-sizing:border-box}
+#main :is(.guest-copy,.maker-copy,.faculty-card>div) :is(h3,p){text-align:center!important;text-wrap:balance;overflow-wrap:anywhere;margin-inline:auto!important;padding-inline:0}
+#main .guest-copy p,#main .maker-copy p{max-width:26ch;line-height:1.48}
+#main #coordinators{background:var(--tint)}
+.coord-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+#main #coordinators .heading{display:grid;gap:18px;align-content:center;margin:0}
+.coord-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,28px);max-width:535px;width:100%;justify-self:end}
+.coord-cards article{padding:7px 7px 20px;background:white;border:1px solid var(--rule);border-radius:300px 300px 19px 19px;box-shadow:0 7px 18px #2218400d;text-align:center;transition:transform .4s var(--ease)}
+.coord-cards img{border-radius:300px 300px 14px 14px;aspect-ratio:4/5;object-fit:cover;width:100%;height:auto;display:block}
+@layer shared{#coordinators .coord-cards h3{font-size:var(--body)!important;font-weight:600;margin:17px 0 0;line-height:1.3;text-wrap:balance}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.coord-cards article:hover{transform:translateY(-4px)}}
+#main #faculty{border-top:1px solid var(--rule)}
+#main #faculty .maker-directory{white-space:normal!important}
+@media(max-width:820px){
+ .coord-layout{display:block}
+ #main #coordinators .heading{margin-bottom:28px}
+ .coord-cards{margin:auto}
+ #main .heading{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+ #main .heading h2{max-width:100%}
+ #main .heading>p{max-width:48ch}
+ #main #faculty .maker-directory{line-height:1.35}
+}
+</style>
 </head>
 <body id="top" data-page="5">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -389,7 +416,8 @@ main h2 { font-size: var(--site-heading); line-height: 1.06; }
 <a href="/#editions" style="--i:1"><span class="n" aria-hidden="true">02</span><span class="tw"><span class="t" data-t="Editions">Editions</span></span></a>
 <a href="/entrepreneurs/" style="--i:2"><span class="n" aria-hidden="true">03</span><span class="tw"><span class="t" data-t="Entrepreneur">Entrepreneur</span></span></a>
 <a href="/guidelines" style="--i:3"><span class="n" aria-hidden="true">04</span><span class="tw"><span class="t" data-t="Rules and Guidelines">Rules and Guidelines</span></span></a>
-<a href="https://mesmampadcollege.edu.in/" target="_blank" rel="noopener noreferrer" style="--i:4"><span class="n" aria-hidden="true">05</span><span class="tw"><span class="t" data-t="MES Mampad College ↗">MES Mampad College ↗</span></span></a>
+<a href="/commerce/" style="--i:4"><span class="n" aria-hidden="true">05</span><span class="tw"><span class="t" data-t="Commerce">Commerce</span></span></a>
+<a href="https://mesmampadcollege.edu.in/" target="_blank" rel="noopener noreferrer" style="--i:5"><span class="n" aria-hidden="true">06</span><span class="tw"><span class="t" data-t="MES Mampad College ↗">MES Mampad College ↗</span></span></a>
 </nav><button aria-controls="main-navigation" aria-expanded="false" aria-label="Menu" class="menu-toggle" type="button"><span class="mt-bars" aria-hidden="true"><i></i><i></i></span><span class="mt-label" aria-hidden="true"><b>Menu</b><b>Close</b></span></button></div><span class="hd-progress" aria-hidden="true"></span></header>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="page-title">
@@ -460,10 +488,22 @@ main h2 { font-size: var(--site-heading); line-height: 1.06; }
       </figure>
     </div>
   </section>
+  <section class="section" id="coordinators" aria-labelledby="coordinators-title">
+    <div class="wrap coord-layout">
+      <div class="heading" data-enter>
+        <h2 id="coordinators-title" data-label="03 / Student team">Student <em>coordinators</em></h2>
+        <p>Aflah and Safa coordinated the student team for the fifth edition of Asperanza.</p>
+      </div>
+      <div class="coord-cards">
+        <article><img src="https://ik.imagekit.io/asperanza/2026/general/01-grey-shirt.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async"><h3>Aflah P.</h3></article>
+        <article><img src="https://ik.imagekit.io/asperanza/2026/general/02-white-headscarf.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async"><h3>Safa Nesery K.P.</h3></article>
+      </div>
+    </div>
+  </section>
   <section id="makers" class="section" aria-labelledby="makers-title">
     <div class="wrap">
       <div class="heading" data-enter>
-        <h2 id="makers-title" data-label="03 / Marketplace">Meet the <em>entrepreneurs</em></h2>
+        <h2 id="makers-title" data-label="04 / Marketplace">Meet the <em>entrepreneurs</em></h2>
         <p>Each maker kept the proceeds from their sales. Meet the people who brought their work to campus.</p>
       </div>
       <div class="rail">
@@ -506,10 +546,41 @@ main h2 { font-size: var(--site-heading); line-height: 1.06; }
       <a class="text-link maker-directory" href="/entrepreneurs/">Explore entrepreneur profiles <span aria-hidden="true">↗</span></a>
     </div>
   </section>
+
+  <section class="section film" id="reel" aria-labelledby="reel-title">
+    <div class="wrap">
+      <div>
+        <h2 id="reel-title" data-label="05 / Film">Asperanza<br><em>in motion</em></h2>
+        <p>Watch the Reel shared by Asperanza and MES Mampad College.</p>
+        <a class="reel-alt" href="https://www.instagram.com/reel/DgHPd5iyKxo/" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
+      </div>
+      <div class="reel-frame">
+        <button class="reel-cover" type="button" aria-label="Load the Instagram Reel">
+          <img src="https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-840,q-85" width="7920" height="5280" alt="" loading="lazy">
+          <span class="reel-play" aria-hidden="true">▶</span>
+          <span class="reel-label">Play the edition Reel</span>
+        </button>
+        <div class="reel-player" hidden>
+          <iframe data-src="https://www.instagram.com/reel/DgHPd5iyKxo/embed/" title="Asperanza Edition 05 on Instagram" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="reel-reset">Close Reel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section thanks" id="thanks" aria-labelledby="thanks-title">
+    <div class="wrap">
+      <div class="thanks-note" data-enter>
+        <h2 id="thanks-title" data-label="06 / Acknowledgements">Thank you for <em>making it happen.</em></h2>
+        <p>To the entrepreneurs who shared their work with us, thank you for making the marketplace possible. To our guests, student volunteers, faculty, staff and everyone who visited a stall, thank you for giving your time and attention to the people behind the products.</p>
+        <p>We’re grateful to everyone who helped prepare the campus, welcomed visitors and supported the makers throughout the day. You made the fifth edition of Asperanza a day we’ll remember.</p>
+        <p class="signed"><strong>Department of Commerce</strong><br>MES Mampad College</p>
+      </div>
+    </div>
+  </section>
   <section class="section faculty" id="faculty" aria-labelledby="faculty-title">
     <div class="wrap">
       <div class="heading" data-enter>
-        <h2 id="faculty-title" data-label="04 / Department">Commerce <em>faculty</em></h2>
+        <h2 id="faculty-title" data-label="07 / Department">Commerce <em>faculty</em></h2>
         <p>Meet the Department of Commerce at MES Mampad College, the team behind Asperanza.</p>
       </div>
       <div class="rail">
@@ -567,36 +638,7 @@ main h2 { font-size: var(--site-heading); line-height: 1.06; }
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-  <section class="section film" id="reel" aria-labelledby="reel-title">
-    <div class="wrap">
-      <div>
-        <h2 id="reel-title" data-label="05 / Film">Asperanza<br><em>in motion</em></h2>
-        <p>Watch the Reel shared by Asperanza and MES Mampad College.</p>
-        <a class="reel-alt" href="https://www.instagram.com/reel/DgHPd5iyKxo/" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
-      </div>
-      <div class="reel-frame">
-        <button class="reel-cover" type="button" aria-label="Load the Instagram Reel">
-          <img src="https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-840,q-85" width="7920" height="5280" alt="" loading="lazy">
-          <span class="reel-play" aria-hidden="true">▶</span>
-          <span class="reel-label">Play the edition Reel</span>
-        </button>
-        <div class="reel-player" hidden>
-          <iframe data-src="https://www.instagram.com/reel/DgHPd5iyKxo/embed/" title="Asperanza Edition 05 on Instagram" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-          <button type="button" class="reel-reset">Close Reel</button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section thanks" id="thanks" aria-labelledby="thanks-title">
-    <div class="wrap">
-      <div class="thanks-note" data-enter>
-        <h2 id="thanks-title" data-label="06 / Acknowledgements">Thank you for <em>making it happen.</em></h2>
-        <p>To the entrepreneurs who shared their work with us, thank you for making the marketplace possible. To our guests, student volunteers, faculty, staff and everyone who visited a stall, thank you for giving your time and attention to the people behind the products.</p>
-        <p>We’re grateful to everyone who helped prepare the campus, welcomed visitors and supported the makers throughout the day. You made the fifth edition of Asperanza a day we’ll remember.</p>
-        <p class="signed"><strong>Department of Commerce</strong><br>MES Mampad College</p>
-      </div>
+      <a class="maker-directory" href="/commerce/">Explore the Department of Commerce <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 <section class="contact-section" id="contact" aria-labelledby="contact-title">
@@ -641,5 +683,5 @@ reset.onclick = () => {
 };
 
 })();
-</script><script src="../assets/navigation.js?v=5" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
+</script><script src="../assets/navigation.js?v=6" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
 </html>
