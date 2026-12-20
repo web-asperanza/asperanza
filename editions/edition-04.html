@@ -845,7 +845,7 @@ html:has(.viewer[open]){overflow:hidden}
 </style><link rel="stylesheet" href="../assets/navigation.css">
 <link rel="stylesheet" href="../assets/contact.css">
 <link rel="stylesheet" href="../assets/rhythm.css">
-<link rel="stylesheet" href="../assets/finish.css?v=7">
+<link rel="stylesheet" href="../assets/finish.css?v=8">
 <style>[data-az-pending]:not(:focus-within){opacity:0}</style>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
@@ -856,10 +856,11 @@ html:has(.viewer[open]){overflow:hidden}
 <header class="site-header" id="site-header"><div class="container nav-row"><a aria-label="Asperanza home" class="brand" href="/"><img alt="" class="brand-logo" height="42" src="../assets/images/asperanza-logo.webp" width="42" style="background:#1c113e!important;object-fit:contain"><span class="brand-copy"><span class="brand-name" aria-label="ASPERANZA"><span class="l" style="--i:0"><span data-c="A">A</span></span><span class="l" style="--i:1"><span data-c="S">S</span></span><span class="l" style="--i:2"><span data-c="P">P</span></span><span class="l" style="--i:3"><span data-c="E">E</span></span><span class="l" style="--i:4"><span data-c="R">R</span></span><span class="l" style="--i:5"><span data-c="A">A</span></span><span class="l" style="--i:6"><span data-c="N">N</span></span><span class="l" style="--i:7"><span data-c="Z">Z</span></span><span class="l" style="--i:8"><span data-c="A">A</span></span></span></span></a><nav aria-label="Main navigation" class="nav-links" id="main-navigation"><span class="nav-pill" aria-hidden="true"></span>
 <a href="/" style="--i:0"><span class="n" aria-hidden="true">01</span><span class="tw"><span class="t" data-t="Home">Home</span></span></a>
 <a href="/#editions" style="--i:1"><span class="n" aria-hidden="true">02</span><span class="tw"><span class="t" data-t="Editions">Editions</span></span></a>
-<a href="/entrepreneurs/" style="--i:2"><span class="n" aria-hidden="true">03</span><span class="tw"><span class="t" data-t="Entrepreneur">Entrepreneur</span></span></a>
-<a href="/guidelines" style="--i:3"><span class="n" aria-hidden="true">04</span><span class="tw"><span class="t" data-t="Rules and Guidelines">Rules and Guidelines</span></span></a>
+<a href="/entrepreneurs/" style="--i:2"><span class="n" aria-hidden="true">03</span><span class="tw"><span class="t" data-t="Entrepreneurs">Entrepreneurs</span></span></a>
+<a href="/guidelines" style="--i:3"><span class="n" aria-hidden="true">04</span><span class="tw small-screen"><span class="t" data-t="Rules and Guidelines">Rules and Guidelines</span></span><span class="tw large-screen"><span class="t" data-t="Guidelines">Guidelines</span></span></a>
 <a href="/commerce/" style="--i:4"><span class="n" aria-hidden="true">05</span><span class="tw"><span class="t" data-t="Commerce">Commerce</span></span></a>
-<a href="https://mesmampadcollege.edu.in/" target="_blank" rel="noopener noreferrer" style="--i:5"><span class="n" aria-hidden="true">06</span><span class="tw"><span class="t" data-t="MES Mampad College ↗">MES Mampad College ↗</span></span></a>
+<a href="/developers/" style="--i:5"><span class="n" aria-hidden="true">06</span><span class="tw"><span class="t" data-t="Developers">Developers</span></span></a>
+<a href="https://mesmampadcollege.edu.in/" target="_blank" rel="noopener noreferrer" style="--i:6"><span class="n" aria-hidden="true">07</span><span class="tw"><span class="t" data-t="MES Mampad College ↗">MES Mampad College ↗</span></span></a>
 </nav><button aria-controls="main-navigation" aria-expanded="false" aria-label="Menu" class="menu-toggle" type="button"><span class="mt-bars" aria-hidden="true"><i></i><i></i></span><span class="mt-label" aria-hidden="true"><b>Menu</b><b>Close</b></span></button></div><span class="hd-progress" aria-hidden="true"></span></header>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="page-title">
@@ -954,7 +955,7 @@ html:has(.viewer[open]){overflow:hidden}
 <span aria-hidden="true" class="contact-shortcut-icon"><svg viewbox="0 0 24 24"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span><span class="contact-shortcut-text"><strong>Directions</strong><small>Mampad, Malappuram, Kerala</small></span><span aria-hidden="true" class="contact-shortcut-arrow"><svg aria-hidden="true" class="line-arrow" viewbox="0 0 16 16"><path d="M3 13 13 3M3.5 3H13v9.5"></path></svg></span>
 </a>
 </div>
-<div class="contact-bottom"><span>Asperanza</span><span>Organised by the Commerce Department, MES Mampad College</span><a href="#top">Back to top ↑</a></div>
+<div class="contact-bottom"><span>Asperanza</span><span>Organised by the Commerce Department, MES Mampad College</span><a class="team-credit" href="/developers/">Website developers <span aria-hidden="true">↗</span></a><a href="#top">Back to top ↑</a></div>
 </div>
 </section>
 </main>
@@ -973,5 +974,5 @@ const cover=document.querySelector('.cover .shot')
 if(cover)new MutationObserver(()=>{let img=cover.querySelector('img:not([aria-hidden])');if(img)mat(img)}).observe(cover,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-hidden']})
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)mat(e.target)},true)
 document.querySelectorAll('.shot img,.focus-frame img').forEach(mat)
-})();</script><script src="../assets/navigation.js?v=6" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
+})();</script><script src="../assets/navigation.js?v=7" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
 </html>
