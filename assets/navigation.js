@@ -94,7 +94,7 @@
     progress.style.transform = `scaleX(${available > 0 ? top / available : 0})`;
     header.classList.toggle('is-scrolled', top > 16);
     const page=Number(document.body.dataset.page);
-    let current = links[page===0?0:page===6?2:page===7?3:1];
+    let current = links[page===0?0:page===6?2:page===7?3:page===8?4:page===9?5:1];
     targets.forEach((target, index) => {
       if(!target || !index)return;
       const rect=target.getBoundingClientRect();

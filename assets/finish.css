@@ -401,3 +401,24 @@ body #editions{
   #site-header .nav-links>a{padding-inline:5px!important;font-size:clamp(12px,1.27vw,14px)!important}
  }
 }
+
+/* Text-only desktop links. Mobile retains the numbered menu. */
+@layer shared {
+ @media(min-width:901px){
+  body[data-page] #site-header #main-navigation .n{display:none!important}
+  body[data-page] #site-header #main-navigation{gap:clamp(7px,1vw,19px)!important;flex-shrink:0}
+  body[data-page] #site-header #main-navigation>a{padding:12px clamp(7px,.85vw,14px)!important;font:550 clamp(14px,1.04vw,15px)/1.35 var(--sans)!important}
+  body[data-page] #site-header #main-navigation>a :is(.tw,.t){font-size:inherit!important}
+  body[data-page] #site-header #main-navigation .nav-pill{height:36px!important}
+  #site-header #main-navigation .small-screen{display:none!important}
+ }
+ @media(min-width:901px) and (max-width:1110px){
+  body[data-page] #site-header #main-navigation{gap:6px!important}
+  body[data-page] #site-header #main-navigation>a{padding:12px 6px!important;font-size:clamp(13px,1.32vw,14px)!important}
+ }
+ @media(max-width:900px){
+  #site-header #main-navigation .large-screen{display:none!important}
+ }
+ #contact .contact-bottom .team-credit{gap:7px!important;color:white!important;text-decoration:none!important;align-items:center}
+ #contact .contact-bottom .team-credit:hover{text-decoration:underline!important;text-underline-offset:4px}
+}
