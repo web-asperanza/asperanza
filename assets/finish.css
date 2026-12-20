@@ -394,3 +394,10 @@ body #editions{
   #site-header #main-navigation.is-open::before{animation:none!important}
  }
 }
+
+@layer shared {
+ @media(min-width:901px) and (max-width:1140px){
+  #site-header .nav-links{gap:3px!important}
+  #site-header .nav-links>a{padding-inline:5px!important;font-size:clamp(12px,1.27vw,14px)!important}
+ }
+}
