@@ -6,6 +6,10 @@
  const root=document.documentElement;
  if((navigator.deviceMemory>0&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2))root.dataset.renderMode='light';
  const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
+ if(internal&&!location.hash){
+  root.dataset.handoff='';root.dataset.teamEntry='';
+  addEventListener('pageshow',()=>setTimeout(()=>delete root.dataset.handoff,650),{once:true});
+ }
  function arrive(){
   if(!internal||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   root.classList.add('az-arrival');
@@ -13,24 +17,24 @@
  }
  addEventListener('pageswap',e=>e.viewTransition?.ready.catch(()=>{}));
  if('onpagereveal' in window)addEventListener('pagereveal',e=>{
-  if(e.viewTransition)e.viewTransition.ready.catch(arrive);
+  if(e.viewTransition)e.viewTransition.ready.catch(()=>{});
   else arrive()
  });
- else document.addEventListener('DOMContentLoaded',arrive,{once:true})
+ else arrive()
 })();
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website Developers | Asperanza · MES Mampad College</title>
-<meta name="description" content="Meet Nithan Najeeb and Imthiaz N.P., the developers behind the Asperanza website for MES Mampad College.">
+<meta name="description" content="Meet Nithan Najeeb, Imthiaz N.P. and Jabir V, the team behind the Asperanza website for MES Mampad College.">
 <link rel="canonical" href="https://asperanza.in/developers/">
 <meta property="og:url" content="https://asperanza.in/developers/">
 <meta property="og:title" content="Website Developers | Asperanza · MES Mampad College">
-<meta property="og:description" content="Meet Nithan Najeeb and Imthiaz N.P., the developers behind the Asperanza website for MES Mampad College.">
+<meta property="og:description" content="Meet Nithan Najeeb, Imthiaz N.P. and Jabir V, the team behind the Asperanza website for MES Mampad College.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://asperanza.in/assets/images/asperanza-logo.webp">
 <meta name="theme-color" content="#432478">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "Website Developers | Asperanza \u00b7 MES Mampad College", "description": "Meet Nithan Najeeb and Imthiaz N.P., the developers behind the Asperanza website for MES Mampad College.", "url": "https://asperanza.in/developers/", "isPartOf": {"@type": "WebSite", "name": "Asperanza", "url": "https://asperanza.in/"}, "mainEntity": [{"@type": "Person", "name": "Nithan Najeeb", "image": "https://nithan.in/nithan.webp", "url": "https://nithan.in/"}, {"@type": "Person", "name": "Imthiaz N.P.", "image": "https://ik.imagekit.io/asperanza/2026/general/WhatsApp%20Image%202026-12-20%20at%201.58.58%20PM%20(1).jpeg?updatedAt=1797755680845", "url": "https://www.linkedin.com/in/imthiaz-np/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "Website Developers | Asperanza \u00b7 MES Mampad College", "description": "Meet Nithan Najeeb, Imthiaz N.P. and Jabir V, the team behind the Asperanza website for MES Mampad College.", "url": "https://asperanza.in/developers/", "isPartOf": {"@type": "WebSite", "name": "Asperanza", "url": "https://asperanza.in/"}, "mainEntity": [{"@type": "Person", "name": "Nithan Najeeb", "image": "https://nithan.in/nithan.webp", "url": "https://nithan.in/"}, {"@type": "Person", "name": "Imthiaz N.P.", "image": "https://ik.imagekit.io/asperanza/2026/general/WhatsApp%20Image%202026-12-20%20at%201.58.58%20PM%20(1).jpeg?updatedAt=1797755680845", "url": "https://www.linkedin.com/in/imthiaz-np/"},{"@type": "Person", "name": "Jabir V", "jobTitle": "Content Manager", "url": "https://www.linkedin.com/in/jabir-v-2149b1247/", "image": "https://asperanza.in/assets/images/jabir-v.webp"}]}</script>
 <link rel="preconnect" href="https://nithan.in">
 <link rel="preconnect" href="https://ik.imagekit.io">
 <link rel="preload" href="../assets/familjengrotesk-a238feb74ad8.woff2" as="font" type="font/woff2" crossorigin>
@@ -172,8 +176,17 @@ body[data-page="9"]{--ink:#211534;--tone:#6541b3;--dark:#38216a;--wash:#f2edfc;-
  .portrait-slot{width:min(70vw,36svh)}
 }
 @media(prefers-reduced-motion:reduce){.dev-card:hover,.dev-card:hover .open-icon,.dev-card:hover img,.dev-card:hover .spark,.visit:hover,.visit:hover svg{transform:none;rotate:none;scale:1;translate:none}}
-</style><link rel="stylesheet" href="../assets/movement-582eda050a6f.css">
-</head>
+</style><link rel="stylesheet" href="../assets/movement-6e634238d452.css">
+<link rel="expect" href="#az-render-end" blocking="render">
+<style>
+.person-2{--base:#ace7d5;--haze:#ecfff9;--accent:#12664f;--icon:#def7ed}
+.person-2 .portrait img{object-position:center 15%}
+.person-2 .card-name span{display:inline-block}
+@media(min-width:761px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,1160px)}}
+@media(min-width:761px) and (max-width:1050px){#dev .card-name{font-size:clamp(17px,2.2vw,23px)!important}.dev-card .identity{padding-inline:4px}.open-icon{width:32px;height:32px;margin-right:0}}
+html[data-team-entry] .dev-card{animation-name:team-arrive}
+@keyframes team-arrive{from{opacity:.92;translate:0 4px}}
+</style></head>
 <body data-page="9" id="top"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" id="site-header"><div class="container nav-row"><a aria-label="Asperanza home" class="brand" href="/"><img alt="" class="brand-logo" height="42" src="../assets/images/asperanza-logo.webp" width="42" style="background:#1c113e!important;object-fit:contain"><span class="brand-copy"><span class="brand-name" aria-label="ASPERANZA"><span class="l" style="--i:0"><span data-c="A">A</span></span><span class="l" style="--i:1"><span data-c="S">S</span></span><span class="l" style="--i:2"><span data-c="P">P</span></span><span class="l" style="--i:3"><span data-c="E">E</span></span><span class="l" style="--i:4"><span data-c="R">R</span></span><span class="l" style="--i:5"><span data-c="A">A</span></span><span class="l" style="--i:6"><span data-c="N">N</span></span><span class="l" style="--i:7"><span data-c="Z">Z</span></span><span class="l" style="--i:8"><span data-c="A">A</span></span></span></span></a><nav aria-label="Main navigation" class="nav-links" id="main-navigation"><span class="nav-pill" aria-hidden="true"></span>
 <a href="/" style="--i:0"><span class="n" aria-hidden="true">01</span><span class="tw"><span class="t" data-t="Home">Home</span></span></a>
@@ -187,7 +200,7 @@ body[data-page="9"]{--ink:#211534;--tone:#6541b3;--dark:#38216a;--wash:#f2edfc;-
 
 <main id="main" tabindex="-1">
 <section id="dev" aria-labelledby="dev-title">
-<div class="overline"><span aria-hidden="true">&lt;/&gt;</span> Website developers</div>
+<div class="overline"><span aria-hidden="true">&lt;/&gt;</span> Website team</div>
 <h1 id="dev-title">Behind the <em>website</em></h1>
 <div class="team-grid">
 <a class="dev-card person-0" href="https://nithan.in/" target="_blank" rel="noopener noreferrer" data-cta="Open portfolio" aria-label="Nithan Najeeb, Lead Developer">
@@ -209,6 +222,17 @@ body[data-page="9"]{--ink:#211534;--tone:#6541b3;--dark:#38216a;--wash:#f2edfc;-
  <span class="identity">
   <span class="card-name"><span class="given">Imthiaz</span> <span class="family">N.P.</span></span>
   <span class="role">Developer</span>
+ </span>
+ <span class="open-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+</a>
+<a class="dev-card person-2" href="https://www.linkedin.com/in/jabir-v-2149b1247/" target="_blank" rel="noopener noreferrer" data-cta="Open LinkedIn" aria-label="Jabir V, Content Manager">
+ <span class="portrait" aria-hidden="true">
+  <img src="../assets/images/jabir-v.webp" width="1024" height="1024" alt="" decoding="async">
+  <svg class="spark" viewBox="0 0 70 70"><path d="M35 0Q35 35 70 35Q35 35 35 70Q35 35 0 35Q35 35 35 0Z"/></svg>
+ </span>
+ <span class="identity">
+  <span class="card-name"><span class="given">Jabir</span> <span class="family">V</span></span>
+  <span class="role">Content Manager</span>
  </span>
  <span class="open-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
 </a></div></section>
@@ -253,7 +277,7 @@ body[data-page="9"]{--ink:#211534;--tone:#6541b3;--dark:#38216a;--wash:#f2edfc;-
   <div class="dialog-bottom"><span class="count"></span><button type="button" class="switch">Next <strong></strong> <span aria-hidden="true">→</span></button></div>
  </div>
 </dialog>
-<script src="../assets/navigation-d1c3deafca31.js" defer></script><script src="../assets/motion-e681f9ad6fee.js" defer></script>
+<script src="../assets/navigation-3920acc8c87e.js" defer></script><script src="../assets/motion-f3ff146acedb.js" defer></script>
 <script>(()=>{
  const cards=[...document.querySelectorAll('.dev-card')], panel=document.querySelector('#spotlight');
  if(!panel.showModal) return;
@@ -280,14 +304,14 @@ body[data-page="9"]{--ink:#211534;--tone:#6541b3;--dark:#38216a;--wash:#f2edfc;-
  }
  function render(selected){
    card=selected;
-   const i=cards.indexOf(card),other=cards[1-i];
+   const i=cards.indexOf(card),other=cards[(i+1)%cards.length];
    panel.className='person-'+i;
    for(const part of ['.given','.family','.role'])one(part).textContent=card.querySelector(part).textContent;
    one('.portrait-slot').replaceChildren(card.querySelector('.portrait').cloneNode(true));
    visit.href=card.href;
    one('.visit span').textContent=card.dataset.cta;
    one('.switch strong').textContent=other.querySelector('.card-name').textContent;
-   one('.count').textContent='0'+(i+1)+' / 02';
+   one('.count').textContent='0'+(i+1)+' / '+String(cards.length).padStart(2,'0');
    panel.scrollTop=0;
  }
  function rects(c){
@@ -348,10 +372,10 @@ body[data-page="9"]{--ink:#211534;--tone:#6541b3;--dark:#38216a;--wash:#f2edfc;-
    const id=version;
    Promise.all(tasks.map(a=>a.finished.catch(()=>{}))).then(()=>{if(id===version)restore()});
  }
- function next(){
+ function next(step=1){
    if(phase!=='open')return;
    phase='switching';
-   card.classList.remove('is-source');render(cards[1-cards.indexOf(card)]);
+   card.classList.remove('is-source');render(cards[(cards.indexOf(card)+step+cards.length)%cards.length]);
    card.classList.add('is-source');
    play(one('.title-area'),[{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'none'}],420);
    play(one('.portrait-slot'),[{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],480);
@@ -359,9 +383,9 @@ body[data-page="9"]{--ink:#211534;--tone:#6541b3;--dark:#38216a;--wash:#f2edfc;-
    finish('open');
  }
  panel.addEventListener('cancel',e=>{e.preventDefault();close()});
- one('.dismiss').onclick=close;one('.switch').onclick=next;
- panel.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();next()}});
+ one('.dismiss').onclick=close;one('.switch').onclick=()=>next();
+ panel.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();next(e.key==='ArrowLeft'?-1:1)}});
  window.addEventListener('resize',()=>{if(panel.open&&phase!=='open'){if(phase==='closing')restore();else{cancel();phase='open'}}});
 })();
 </script>
-</body></html>
+<span hidden id="az-render-end"></span></body></html>
