@@ -1196,7 +1196,7 @@ linear-gradient(currentColor,currentColor) 100% 100%/18px 2px no-repeat,linear-g
 .gs-rec i{width:7px;height:7px;border-radius:50%;background:#c43b2f;animation:gsRec 1.2s steps(2,jump-none) infinite;animation-play-state:paused}.is-live .gs-rec i{animation-play-state:running}
 .gs-w{right:24px;bottom:20px;font:500 8px var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.6}
 .gc-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(22,11,37,.55),rgba(41,19,77,.35));clip-path:inset(0 0 var(--wipe-bottom,100%) 0);opacity:calc(1 - var(--p,0))}
-.gc-scan{position:absolute;left:0;right:0;top:calc(100% - var(--wipe-bottom,100%));height:3px;z-index:3;pointer-events:none;background:#d3caf9;box-shadow:0 0 14px 3px rgba(165,145,227,.95),0 0 46px 12px rgba(140,119,211,.45);opacity:var(--scan,0);transform:translateY(-50%)}
+.gc-scan{position:absolute;inset:0;z-index:3;pointer-events:none;transform:translateY(calc(100% - var(--wipe-bottom,100%)));opacity:var(--scan,0)}.gc-scan::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#d3caf9;box-shadow:0 0 14px 3px rgba(165,145,227,.95),0 0 46px 12px rgba(140,119,211,.45);transform:translateY(-50%)}
 .gc-flash{position:absolute;inset:0;z-index:4;pointer-events:none;background:#fff;opacity:0}
 .gallery-card.done .gc-flash{animation:gsFlash .44s ease-out}
 .gallery-card.done{animation:gsPop .48s cubic-bezier(.2,.75,.25,1)}
@@ -2813,7 +2813,7 @@ main .line-arrow{display:inline-block;width:.84em;height:.84em;vertical-align:ba
 <script>;(()=>{const p=Object.getPrototypeOf(matchMedia('all'));if(p&&p.addListener&&!p.addEventListener){p.addEventListener=function(type,fn){if(type==='change')this.addListener(fn)}}})();
 </script>
 <link rel="stylesheet" href="assets/shared-1db0f6eaef73.css">
-<script src="assets/performance-3e0555ac0a4b.js" defer></script>
+<script src="assets/performance-cb935c8d96e8.js" defer></script>
 <style id="edition-depth">
 @layer shared {
   #editions.v-archive {
@@ -2876,7 +2876,77 @@ main .line-arrow{display:inline-block;width:.84em;height:.84em;vertical-align:ba
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/movement-6e634238d452.css">
 <link rel="expect" href="#az-render-end" blocking="render">
-</head>
+<style>
+body main .flow .faculty-card{position:relative;isolation:isolate}
+body main .flow .faculty-card :is(.faculty-initials,.faculty-avatar){position:relative;overflow:hidden}
+body main .flow .faculty-card img.faculty-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:50%;pointer-events:none;background:#f3eff8;opacity:0;transition:opacity .22s ease}
+body main .flow .faculty-card img.faculty-photo.loaded{opacity:1}
+body main .flow .faculty-card a.faculty-profile{position:absolute;inset:0;z-index:3;border-radius:inherit;cursor:pointer;text-decoration:none;color:inherit}
+body main .flow .faculty-profile::after{content:'↗';position:absolute;right:13px;top:10px;color:var(--tone);font:16px/1.3 system-ui;opacity:.7}
+body main .flow .faculty-profile:focus-visible{outline:3px solid var(--tone);outline-offset:-4px}
+@media(hover:hover){body main .flow .faculty-profile:hover{box-shadow:inset 0 0 0 1px var(--tone)}}
+</style>
+<script>
+(()=>{
+ function check(img){
+  if(img instanceof HTMLImageElement && img.classList.contains('faculty-photo')){
+   img.classList.toggle('loaded',img.complete && img.naturalWidth>=48 && img.naturalHeight>=48);
+  }
+ }
+ for(const name of ['load','error'])document.addEventListener(name,e=>check(e.target),true);
+})();
+</script>
+<style>
+@property --az-scale{syntax:"<number>";inherits:false;initial-value:1}
+@property --az-fade{syntax:"<number>";inherits:false;initial-value:1}
+@layer shared{
+ @media(max-width:900px) and (prefers-reduced-motion:no-preference){
+  html body #site-header #main-navigation.is-open::before{
+   inset:0 auto 0 0;width:300%;background-size:100% 300%;background-position:center;
+   animation:az-menu-drift 12s ease-in-out infinite
+  }
+ }
+}
+@keyframes az-menu-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-66.66667%,0,0)}}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:scroll(root)){
+ @keyframes az-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ #site-header .hd-progress,#page-progress-bar{animation:az-progress auto linear both;animation-timeline:scroll(root)}
+}}
+</style>
+<script>
+(()=>{
+ // All scroll-linked measurements run before the frame's style changes.
+ const jobs=new Set();
+ let frame=0;
+ function flush(t){
+   frame=0;
+   const batch=Array.from(jobs),writes=[];
+   jobs.clear();
+   for(const read of batch){
+     try{const write=read(t);if(typeof write==='function')writes.push(write)}catch(e){console.error(e)}
+   }
+   for(const write of writes){try{write()}catch(e){console.error(e)}}
+ }
+ window.azFrame=read=>{jobs.add(read);return frame||(frame=requestAnimationFrame(flush))};
+})();
+</script>
+<style>
+@layer shared{
+ html body #editions .v-carousel .v-slide:is(.is-active,.is-near){filter:none!important}
+ #editions .v-carousel .v-slide:is(.is-active,.is-near)::before{
+  content:"";position:absolute;inset:-16% -12.5%;pointer-events:none;z-index:-1;
+  background:center / 100% 100% no-repeat url("assets/images/curve-side.webp");
+  overflow:visible;clip-path:none;
+ }
+ #editions .v-carousel .v-slide.is-active::before{background-image:url("assets/images/curve-front.webp")}
+
+ @media(prefers-reduced-motion:no-preference){
+  #editions .v-carousel .v-slide::before{animation:az-shadow 5.2s ease-in-out infinite}
+  #editions .v-carousel:is(:focus-within,.is-tracking,.offstage) .v-slide::before,html.scroll-priority #editions .v-carousel .v-slide::before{animation-play-state:paused!important}
+ }
+}
+@keyframes az-shadow{0%,100%{translate:0 0}50%{translate:0 -1.44%}}
+</style></head>
 <body id="top" data-page="0"><style>
 html.silk-hold #hero :is(.ai,.sw,.sb,.ah3-ground),html.silk-hold #hero::after,html.silk-hold .brand-name .l>span,html.silk-hold #about .editor-line{animation-play-state:paused!important}
 html.silk-on #site-header{opacity:var(--silk-head,0)!important;transform:translateY(var(--silk-y,-100%))!important;transition:none!important}
@@ -2913,7 +2983,7 @@ html.silk-on #about{opacity:var(--silk-about,0)!important}
  document.body.append(plane);
  const sheet=new Image();sheet.onerror=end;sheet.src='assets/images/silk-mark-54886b28cd48.webp';
  plane.sheet=sheet;
- const script=document.createElement('script');script.src='assets/silk-6f51c549a209.js';script.onerror=end;
+ const script=document.createElement('script');script.src='assets/silk-885d33d6a0da.js';script.onerror=end;
  document.head.append(script)
 })();
 </script>
@@ -2978,17 +3048,35 @@ const wide=matchMedia('(min-width:901px)');const letters=[...h.querySelectorAll(
 let L=letters.filter(({e})=>!!e.closest(wide.matches?'.ah3-desktop-stage':'.ah3-stage'));
 wide.addEventListener('change',()=>{L=letters.filter(({e})=>!!e.closest(wide.matches?'.ah3-desktop-stage':'.ah3-stage'));kick()});
 let tx=0,ty=0,ts=0,cx=0,cy=0,cs=0,raf=0,vis=true;
-const ease=(a,b)=>a+(b-a)*.12;
-function frame(){raf=0;if(quiet.matches)return;cx=ease(cx,tx);cy=ease(cy,ty);cs=ease(cs,ts);
- if(Math.abs(tx-cx)+Math.abs(ty-cy)+Math.abs(ts-cs)<=.0008){cx=tx;cy=ty;cs=ts}
- for(const l of L)l.e.style.transform='translate3d('+(cx*l.k*-8).toFixed(2)+'px,'+(cy*l.k*-5+cs*l.k*-28).toFixed(2)+'px,0)';
- S.style.transform='translate3d('+(cx*16+cs*-innerWidth*.7).toFixed(2)+'px,'+(cy*8+cs*-4).toFixed(2)+'px,0)';
- if(Math.abs(tx-cx)+Math.abs(ty-cy)+Math.abs(ts-cs)>.0008)kick()}
-function kick(){if(!raf&&vis&&!document.hidden&&!document.body.classList.contains('menu-open')&&!quiet.matches)raf=requestAnimationFrame(frame)}
-h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;kick()},{passive:true});
-h.addEventListener('pointerleave',()=>{tx=0;ty=0;kick()},{passive:true});
+let previous=0,point=null;
+function frame(now){
+ raf=0;if(quiet.matches||!vis||document.hidden)return;
+ if(point){
+  const r=h.getBoundingClientRect();
+  tx=(point.x-r.left)/r.width-.5;ty=(point.y-r.top)/r.height-.5;point=null;
+ }
+ ts=Math.max(0,Math.min(1,scrollY/Math.max(1,h.offsetHeight)));
+ const width=innerWidth;
+ const dt=previous?Math.min(50,now-previous):1000/60;
+ const amt=1-Math.pow(.88,dt*.06);
+ cx+=(tx-cx)*amt;cy+=(ty-cy)*amt;cs+=(ts-cs)*amt;
+ const moving=Math.abs(tx-cx)+Math.abs(ty-cy)+Math.abs(ts-cs)>.0008;
+ if(!moving){cx=tx;cy=ty;cs=ts}
+ previous=moving?now:0;
+ if(moving)kick();
+ return ()=>{
+  for(const l of L){
+   const value='translate3d('+(cx*l.k*-8).toFixed(2)+'px,'+(cy*l.k*-5+cs*l.k*-28).toFixed(2)+'px,0)';
+   if(l.value!==value){l.e.style.transform=value;l.value=value}
+  }
+  S.style.transform='translate3d('+(cx*16+cs*-width*.7).toFixed(2)+'px,'+(cy*8+cs*-4).toFixed(2)+'px,0)';
+ }
+}
+function kick(){if(!raf&&vis&&!document.hidden&&!document.body.classList.contains('menu-open')&&!quiet.matches)raf=window.azFrame(frame)}
+h.addEventListener('pointermove',e=>{point={x:e.clientX,y:e.clientY};kick()},{passive:true});
+h.addEventListener('pointerleave',()=>{point=null;tx=0;ty=0;kick()},{passive:true});
 document.addEventListener('asperanza:menu',kick);document.addEventListener('visibilitychange',kick);
-addEventListener('scroll',()=>{if(!vis)return;ts=Math.max(0,Math.min(1,scrollY/Math.max(1,h.offsetHeight)));kick()},{passive:true});
+addEventListener('scroll',kick,{passive:true});
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;h.classList.toggle('offstage',!vis);if(vis){ts=Math.max(0,Math.min(1,scrollY/Math.max(1,h.offsetHeight)));kick()}},{threshold:0}).observe(h);
 })();</script>
 </section><section class="section about-section" id="about">
@@ -3316,7 +3404,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
 <div class="faculty-heading" data-reveal-text=""><div><span class="kicker">09 / The people behind it</span><h2><span class="editor-line" style="--editor-line:0">Commerce Department</span> <span class="editor-line" style="--editor-line:1"><em>faculty.</em></span></h2></div><p>Meet the faculty who work with students and entrepreneurs to organise Asperanza.</p></div>
 </div>
 <div aria-label="Commerce Department faculty, scroll horizontally" class="faculty-window flow" tabindex="0">
-<div class="faculty-track"><div class="faculty-set flow-track"><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">AT</div><strong>Dr. Alikutty T P</strong><small>Principal &amp; Associate Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">SB</div><strong>Dr. Shahanas Beegam P P</strong><small>Head of Department · Associate Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">AM</div><strong>Dr. Abdhurahman M</strong><small>Associate Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">SP</div><strong>Dr. Sulfi P</strong><small>Assistant Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">MF</div><strong>Mr. Munivar Fayarus M A</strong><small>Assistant Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">SK</div><strong>Dr. Sirajudheen K C</strong><small>Assistant Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">MN</div><strong>Dr. Mohammed Naseer C T</strong><small>Assistant Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">NK</div><strong>Mr. Najumudheen K P</strong><small>Assistant Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">JA</div><strong>Mr. Jahfar A</strong><small>Assistant Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">NF</div><strong>Ms. Noora Farsana V K</strong><small>Assistant Professor</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">NV</div><strong>Ms. Najimuneesa V K</strong><small>Guest Faculty</small></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">ON</div><strong>Ms. O. Nihala</strong><small>Guest Faculty</small></article></div></div>
+<div class="faculty-track"><div class="faculty-set flow-track"><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">AT<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__7220f372-076f-401d-ad8d-874ef459a0db_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Dr. Alikutty T P</strong><small>Principal &amp; Associate Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/cdabce75-84b5-401f-9046-a8f097eadd7d" aria-label="View Dr. Alikutty T P on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">SB<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__1683c953-3f02-4ceb-932a-146b8f8eb15f_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Dr. Shahanas Beegam P P</strong><small>Head of Department · Associate Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/8061ce10-17da-4801-a3d9-ff6c13fb0d8e" aria-label="View Dr. Shahanas Beegam P P on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">AM<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__d4fd63dc-2de9-4a1b-95c2-92a76dbd7fc9_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Dr. Abdhurahman M</strong><small>Associate Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/5ca6aec2-e61e-496a-8167-1d76af2cb1a3" aria-label="View Dr. Abdhurahman M on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">SP<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__887ce684-8a3e-455a-a6b0-6f194aa03e06_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Dr. Sulfi P</strong><small>Assistant Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/46ee24f0-79a4-41f1-8b42-6ec91ac5aded" aria-label="View Dr. Sulfi P on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">MF<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__728947db-5cbb-4a4a-83cc-980b58a41870_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Mr. Munivar Fayarus M A</strong><small>Assistant Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/b5ed4063-5b6d-4ed5-b53b-17e15620c99a" aria-label="View Mr. Munivar Fayarus M A on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">SK<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__659d284e-317b-42ef-85c3-db60cec12c10_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Dr. Sirajudheen K C</strong><small>Assistant Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/608fd5c1-c452-4402-81d4-3e71080a250e" aria-label="View Dr. Sirajudheen K C on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">MN<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__34209a6b-cf84-482b-8267-49c471152c57_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Dr. Mohammed Naseer C T</strong><small>Assistant Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/e9bf992e-beeb-4e93-aeab-dee442465fe1" aria-label="View Dr. Mohammed Naseer C T on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">NK<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__a8906e81-58f3-4501-afc0-63e26932e265_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Mr. Najumudheen K P</strong><small>Assistant Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/709fc1bf-788c-4f85-874a-830cc06fc2ff" aria-label="View Mr. Najumudheen K P on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">JA</div><strong>Mr. Jahfar A</strong><small>Assistant Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/fc642f8a-19d8-4b22-965b-8ec77bd2762e" aria-label="View Mr. Jahfar A on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">NF<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__10c3d23e-3c38-466c-b813-f582f787bf83_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></div><strong>Ms. Noora Farsana V K</strong><small>Assistant Professor</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/fb76d5aa-f7ee-4554-bc4d-33755dec04a3" aria-label="View Ms. Noora Farsana V K on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">NV</div><strong>Ms. Najimuneesa V K</strong><small>Guest Faculty</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/7453adaf-e0da-42bd-af9d-549c54b44f95" aria-label="View Ms. Najimuneesa V K on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article><article class="faculty-card"><div aria-hidden="true" class="faculty-avatar">ON</div><strong>Ms. O. Nihala</strong><small>Guest Faculty</small><a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/5b7b8011-f826-4371-8be8-2f18d823c929" aria-label="View Ms. O. Nihala on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></article></div></div>
 </div>
 <div class="container faculty-source"><span>MES Mampad College · Department of Commerce</span></div>
 </section>
@@ -3368,7 +3456,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
 <script>(() => {
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const pageBar=document.getElementById('page-progress-bar');
+ let pageBar; const selectBar=()=>{pageBar=window.CSS?.supports('animation-timeline:scroll(root)')&&!motionPreference.matches?null:document.getElementById('page-progress-bar')};
  const gallery=document.querySelector('[data-gallery-scroll]');
  const stage=gallery?.querySelector('.gallery-stage');
  const cards=[...(gallery?.querySelectorAll('[data-gallery-card]')||[])];
@@ -3389,16 +3477,18 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
    preflight.observe(gallery);
  }
  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
- let raf = 0, progress = -1;
+ selectBar();motionPreference.addEventListener('change',selectBar); let raf = 0, progress = -1;
  function paint(){
    raf=0;
-   if(pageBar)pageBar.style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0,1)+')';
-   if(!gallery || !stage || !nearby)return;
+   const bar=pageBar?()=>pageBar.style.transform='scaleX('+ratio+')':null;
+   const ratio=pageBar?clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0,1):0;
+   if(!gallery || !stage || !nearby)return bar;
    const rect=gallery.getBoundingClientRect();
    const top=parseFloat(getComputedStyle(stage).top)||0;
    const travel=Math.max(1,rect.height-stage.offsetHeight);
    const next=motionPreference.matches?1:clamp((top-rect.top)/travel,0,1);
-   if(progress===next)return;
+   if(progress===next)return bar;
+   return ()=>{bar?.();
    progress=next;
    let shown=0;
    cards.forEach((card,i)=>{
@@ -3419,12 +3509,13 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
    const percent=motionPreference.matches?'ALL FRAMES VISIBLE':Math.round(100*next)+'% REVEALED';
    if(label.textContent!==percent)label.textContent=percent;
  }
- function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
+ }
+ function schedule(){if(!raf&&(pageBar||nearby))raf=window.azFrame(paint)}
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('resize',schedule,{passive:true});
  motionPreference.addEventListener('change',()=>{progress=-1;schedule()});
  if(window.ResizeObserver&&gallery)new ResizeObserver(schedule).observe(gallery);
- paint();
+ schedule();
  // Count up only when the statistic enters view; keep the literal final value available without JS.
  const counters=[...document.querySelectorAll('[data-count]')];if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=Number(el.dataset.count),suffix=el.dataset.suffix||'',fmt=el.dataset.format,valueNode=el.querySelector('[data-count-value]');let start=0,duration=1200,t0=0;const tick=t=>{if(!t0)t0=t;const p=clamp((t-t0)/duration,0,1),ease=1-Math.pow(1-p,4),n=Math.round(target*ease),value=fmt==='comma'?n.toLocaleString('en-IN'):String(n).padStart(fmt==='pad2'?2:1,'0');if(valueNode)valueNode.textContent=value;else el.textContent=value+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);io.unobserve(el)}),{threshold:.5});counters.forEach(c=>io.observe(c))}
 })();</script>
@@ -3834,9 +3925,9 @@ function initializeArchiveCarousel(archive, current) {
   // Project each card onto a horizontal arc. Recycle only at the hidden back seam.
   // Keep the hit area still while only the photograph follows the pointer.
   const tiltEnabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  let tilted;
+  let tilted,tiltFrame=0,lastTilt;
   function flattenPhoto() {
-    if (!tilted) return;
+    lastTilt=null; if (!tilted) return;
     tilted.style.removeProperty('--pitch');
     tilted.style.removeProperty('--yaw');
     tilted = null;
@@ -3847,10 +3938,18 @@ function initializeArchiveCarousel(archive, current) {
       flattenPhoto();
       return;
     }
-    const rect = slide.getBoundingClientRect();
-    tilted = slide.querySelector('.archive-card-link');
-    tilted.style.setProperty('--pitch', (0.5 - (event.clientY-rect.top)/rect.height)*5 + 'deg');
-    tilted.style.setProperty('--yaw', ((event.clientX-rect.left)/rect.width-0.5)*7 + 'deg');
+    lastTilt={slide,x:event.clientX,y:event.clientY};
+    if(!tiltFrame)tiltFrame=window.azFrame(()=>{
+      tiltFrame=0;
+      if(!lastTilt)return;
+      const {slide,x,y}=lastTilt,rect=slide.getBoundingClientRect();
+      const link=slide.querySelector('.archive-card-link');
+      return ()=>{
+        tilted=link;
+        link.style.setProperty('--pitch',(0.5-(y-rect.top)/rect.height)*5+'deg');
+        link.style.setProperty('--yaw',((x-rect.left)/rect.width-0.5)*7+'deg');
+      }
+    });
   });
   archive.addEventListener('pointerleave', flattenPhoto);
   archive.addEventListener('pointerdown', flattenPhoto);
@@ -3907,5 +4006,5 @@ browseSlides(lettering, phrases.length, 0, (index, previous) => {
   document.querySelector('#sky-n').textContent = String(index + 1).padStart(2, '0');
 }, {interval:4000});
 
-})();</script><script src="assets/navigation-3920acc8c87e.js" defer></script><script src="assets/motion-f3ff146acedb.js" defer></script><span hidden id="az-render-end"></span></body>
+})();</script><script src="assets/navigation-6c5640fd8bd3.js" defer></script><script src="assets/motion-f3ff146acedb.js" defer></script><span hidden id="az-render-end"></span></body>
 </html>
