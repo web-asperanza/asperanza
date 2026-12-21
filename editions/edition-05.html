@@ -399,7 +399,7 @@ main h2 { font-size: var(--site-heading); line-height: 1.06; }
 <script>;(()=>{const p=Object.getPrototypeOf(matchMedia('all'));if(p&&p.addListener&&!p.addEventListener){p.addEventListener=function(type,fn){if(type==='change')this.addListener(fn)}}})();
 </script>
 <link rel="stylesheet" href="../assets/shared-1db0f6eaef73.css">
-<script src="../assets/performance-3e0555ac0a4b.js" defer></script>
+<script src="../assets/performance-cb935c8d96e8.js" defer></script>
 
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
@@ -433,6 +433,60 @@ main h2 { font-size: var(--site-heading); line-height: 1.06; }
 </style>
 <link rel="stylesheet" href="../assets/movement-6e634238d452.css">
 <link rel="expect" href="#az-render-end" blocking="render">
+<style>
+body main .flow .faculty-card{position:relative;isolation:isolate}
+body main .flow .faculty-card :is(.faculty-initials,.faculty-avatar){position:relative;overflow:hidden}
+body main .flow .faculty-card img.faculty-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:50%;pointer-events:none;background:#f3eff8;opacity:0;transition:opacity .22s ease}
+body main .flow .faculty-card img.faculty-photo.loaded{opacity:1}
+body main .flow .faculty-card a.faculty-profile{position:absolute;inset:0;z-index:3;border-radius:inherit;cursor:pointer;text-decoration:none;color:inherit}
+body main .flow .faculty-profile::after{content:'↗';position:absolute;right:13px;top:10px;color:var(--tone);font:16px/1.3 system-ui;opacity:.7}
+body main .flow .faculty-profile:focus-visible{outline:3px solid var(--tone);outline-offset:-4px}
+@media(hover:hover){body main .flow .faculty-profile:hover{box-shadow:inset 0 0 0 1px var(--tone)}}
+</style>
+<script>
+(()=>{
+ function check(img){
+  if(img instanceof HTMLImageElement && img.classList.contains('faculty-photo')){
+   img.classList.toggle('loaded',img.complete && img.naturalWidth>=48 && img.naturalHeight>=48);
+  }
+ }
+ for(const name of ['load','error'])document.addEventListener(name,e=>check(e.target),true);
+})();
+</script>
+<style>
+@property --az-scale{syntax:"<number>";inherits:false;initial-value:1}
+@property --az-fade{syntax:"<number>";inherits:false;initial-value:1}
+@layer shared{
+ @media(max-width:900px) and (prefers-reduced-motion:no-preference){
+  html body #site-header #main-navigation.is-open::before{
+   inset:0 auto 0 0;width:300%;background-size:100% 300%;background-position:center;
+   animation:az-menu-drift 12s ease-in-out infinite
+  }
+ }
+}
+@keyframes az-menu-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-66.66667%,0,0)}}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:scroll(root)){
+ @keyframes az-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ #site-header .hd-progress,#page-progress-bar{animation:az-progress auto linear both;animation-timeline:scroll(root)}
+}}
+</style>
+<script>
+(()=>{
+ // All scroll-linked measurements run before the frame's style changes.
+ const jobs=new Set();
+ let frame=0;
+ function flush(t){
+   frame=0;
+   const batch=Array.from(jobs),writes=[];
+   jobs.clear();
+   for(const read of batch){
+     try{const write=read(t);if(typeof write==='function')writes.push(write)}catch(e){console.error(e)}
+   }
+   for(const write of writes){try{write()}catch(e){console.error(e)}}
+ }
+ window.azFrame=read=>{jobs.add(read);return frame||(frame=requestAnimationFrame(flush))};
+})();
+</script>
 </head>
 <body id="top" data-page="5">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -614,53 +668,53 @@ main h2 { font-size: var(--site-heading); line-height: 1.06; }
       <div class="rail-window flow" tabindex="0" aria-label="Faculty cards, scroll horizontally" id="faculty-strip">
           <ul class="faculty-roster flow-track" role="list" data-strip-track>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">AT</span>
+          <span class="faculty-initials" aria-hidden="true">AT<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__7220f372-076f-401d-ad8d-874ef459a0db_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Dr. Alikutty T P</h3><p>Principal &amp; Associate Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/cdabce75-84b5-401f-9046-a8f097eadd7d" aria-label="View Dr. Alikutty T P on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">SB</span>
+          <span class="faculty-initials" aria-hidden="true">SB<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__1683c953-3f02-4ceb-932a-146b8f8eb15f_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Dr. Shahanas Beegam P P</h3><p>Head of Department · Associate Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/8061ce10-17da-4801-a3d9-ff6c13fb0d8e" aria-label="View Dr. Shahanas Beegam P P on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">AM</span>
+          <span class="faculty-initials" aria-hidden="true">AM<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__d4fd63dc-2de9-4a1b-95c2-92a76dbd7fc9_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Dr. Abdhurahman M</h3><p>Associate Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/5ca6aec2-e61e-496a-8167-1d76af2cb1a3" aria-label="View Dr. Abdhurahman M on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">SP</span>
+          <span class="faculty-initials" aria-hidden="true">SP<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__887ce684-8a3e-455a-a6b0-6f194aa03e06_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Dr. Sulfi P</h3><p>Assistant Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/46ee24f0-79a4-41f1-8b42-6ec91ac5aded" aria-label="View Dr. Sulfi P on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">MF</span>
+          <span class="faculty-initials" aria-hidden="true">MF<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__728947db-5cbb-4a4a-83cc-980b58a41870_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Mr. Munivar Fayarus M A</h3><p>Assistant Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/b5ed4063-5b6d-4ed5-b53b-17e15620c99a" aria-label="View Mr. Munivar Fayarus M A on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">SK</span>
+          <span class="faculty-initials" aria-hidden="true">SK<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__659d284e-317b-42ef-85c3-db60cec12c10_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Dr. Sirajudheen K C</h3><p>Assistant Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/608fd5c1-c452-4402-81d4-3e71080a250e" aria-label="View Dr. Sirajudheen K C on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">MN</span>
+          <span class="faculty-initials" aria-hidden="true">MN<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__34209a6b-cf84-482b-8267-49c471152c57_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Dr. Mohammed Naseer C T</h3><p>Assistant Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/e9bf992e-beeb-4e93-aeab-dee442465fe1" aria-label="View Dr. Mohammed Naseer C T on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">NK</span>
+          <span class="faculty-initials" aria-hidden="true">NK<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__a8906e81-58f3-4501-afc0-63e26932e265_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Mr. Najumudheen K P</h3><p>Assistant Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/709fc1bf-788c-4f85-874a-830cc06fc2ff" aria-label="View Mr. Najumudheen K P on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
           <span class="faculty-initials" aria-hidden="true">JA</span>
           <div><h3>Mr. Jahfar A</h3><p>Assistant Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/fc642f8a-19d8-4b22-965b-8ec77bd2762e" aria-label="View Mr. Jahfar A on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
-          <span class="faculty-initials" aria-hidden="true">NF</span>
+          <span class="faculty-initials" aria-hidden="true">NF<img class="faculty-photo" alt="" src="https://mesmampadcollege.edu.in/imgserver/uploads/attachments/pcm__10c3d23e-3c38-466c-b813-f582f787bf83_0.png" width="90" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"></span>
           <div><h3>Ms. Noora Farsana V K</h3><p>Assistant Professor</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/fb76d5aa-f7ee-4554-bc4d-33755dec04a3" aria-label="View Ms. Noora Farsana V K on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
           <span class="faculty-initials" aria-hidden="true">NV</span>
           <div><h3>Ms. Najimuneesa V K</h3><p>Guest Faculty</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/7453adaf-e0da-42bd-af9d-549c54b44f95" aria-label="View Ms. Najimuneesa V K on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
         <li class="faculty-card">
           <span class="faculty-initials" aria-hidden="true">ON</span>
           <div><h3>Ms. O. Nihala</h3><p>Guest Faculty</p></div>
-        </li>
+        <a class="faculty-profile" href="https://mesmampadcollege.edu.in/faculty-members/commerce/5b7b8011-f826-4371-8be8-2f18d823c929" aria-label="View Ms. O. Nihala on the college website (opens in a new tab)" target="_blank" rel="noopener noreferrer" draggable="false"></a></li>
           </ul>
         </div>
       </div>
@@ -709,5 +763,5 @@ reset.onclick = () => {
 };
 
 })();
-</script><script src="../assets/navigation-3920acc8c87e.js" defer></script><script src="../assets/motion-f3ff146acedb.js" defer></script><span hidden id="az-render-end"></span></body>
+</script><script src="../assets/navigation-6c5640fd8bd3.js" defer></script><script src="../assets/motion-f3ff146acedb.js" defer></script><span hidden id="az-render-end"></span></body>
 </html>
