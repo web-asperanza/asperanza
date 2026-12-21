@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="en-IN"><head>
-<meta charset="utf-8">
+<meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+(()=>{
+ const root=document.documentElement;
+ if((navigator.deviceMemory>0&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2))root.dataset.renderMode='light';
+ const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
+ function arrive(){
+  if(!internal||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  root.classList.add('az-arrival');
+  setTimeout(()=>root.classList.remove('az-arrival'),500)
+ }
+ addEventListener('pageswap',e=>e.viewTransition?.ready.catch(()=>{}));
+ if('onpagereveal' in window)addEventListener('pagereveal',e=>{
+  if(e.viewTransition)e.viewTransition.ready.catch(arrive);
+  else arrive()
+ });
+ else document.addEventListener('DOMContentLoaded',arrive,{once:true})
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Department of Commerce | MES Mampad College (Autonomous) | Asperanza</title>
 <meta name="description" content="Explore the Department of Commerce at MES Mampad College, Malappuram, from its beginnings in 1965 to its research centre and the Asperanza marketplace.">
@@ -20,12 +39,12 @@
 <meta name="twitter:image" content="https://ik.imagekit.io/asperanza/Home/WhatsApp%20Image%202026-12-20%20at%207.57.51%20AM.jpeg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "Department of Commerce | MES Mampad College (Autonomous) | Asperanza", "url": "https://asperanza.in/commerce/", "inLanguage": "en-IN", "description": "Explore the Department of Commerce at MES Mampad College, Malappuram, from its beginnings in 1965 to its research centre and the Asperanza marketplace.", "isPartOf": {"@type": "WebSite", "url": "https://asperanza.in/", "name": "Asperanza"}, "image": "https://ik.imagekit.io/asperanza/Home/WhatsApp%20Image%202026-12-20%20at%207.57.51%20AM.jpeg", "mainEntity": {"@type": "Organization", "name": "Department of Commerce", "alternateName": "PG and Research Department of Commerce", "url": "https://asperanza.in/commerce/", "foundingDate": "1965", "parentOrganization": {"@type": "CollegeOrUniversity", "name": "MES Mampad College (Autonomous)", "url": "https://mesmampadcollege.edu.in/", "address": {"@type": "PostalAddress", "addressLocality": "Mampad", "addressRegion": "Kerala", "addressCountry": "IN", "postalCode": "676542"}}, "image": "https://ik.imagekit.io/asperanza/Home/WhatsApp%20Image%202026-12-20%20at%207.57.51%20AM.jpeg"}}</script>
 <link rel="preconnect" href="https://ik.imagekit.io">
-<link rel="preload" href="../assets/familjengrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/navigation.css">
-<link rel="stylesheet" href="../assets/contact.css">
-<link rel="stylesheet" href="../assets/rhythm.css">
-<link rel="stylesheet" href="../assets/finish.css?v=8">
+<link rel="preload" href="../assets/familjengrotesk-a238feb74ad8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site-c767c976eeb7.css">
+<script>;(()=>{const p=Object.getPrototypeOf(matchMedia('all'));if(p&&p.addListener&&!p.addEventListener){p.addEventListener=function(type,fn){if(type==='change')this.addListener(fn)}}})();
+</script>
+<link rel="stylesheet" href="../assets/shared-1db0f6eaef73.css">
+<script src="../assets/performance-3e0555ac0a4b.js" defer></script>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -103,6 +122,7 @@ body[data-page="8"]{--tone:#6543b5;--ink:#221840;--dark:#382a77;--wash:#eeeaff}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../assets/movement-582eda050a6f.css">
 </head><body id="top" data-page="8">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" id="site-header"><div class="container nav-row"><a aria-label="Asperanza home" class="brand" href="/"><img alt="" class="brand-logo" height="42" src="../assets/images/asperanza-logo.webp" width="42" style="background:#1c113e!important;object-fit:contain"><span class="brand-copy"><span class="brand-name" aria-label="ASPERANZA"><span class="l" style="--i:0"><span data-c="A">A</span></span><span class="l" style="--i:1"><span data-c="S">S</span></span><span class="l" style="--i:2"><span data-c="P">P</span></span><span class="l" style="--i:3"><span data-c="E">E</span></span><span class="l" style="--i:4"><span data-c="R">R</span></span><span class="l" style="--i:5"><span data-c="A">A</span></span><span class="l" style="--i:6"><span data-c="N">N</span></span><span class="l" style="--i:7"><span data-c="Z">Z</span></span><span class="l" style="--i:8"><span data-c="A">A</span></span></span></span></a><nav aria-label="Main navigation" class="nav-links" id="main-navigation"><span class="nav-pill" aria-hidden="true"></span>
@@ -255,4 +275,4 @@ body[data-page="8"]{--tone:#6543b5;--ink:#221840;--dark:#382a77;--wash:#eeeaff}
 </div>
 </section>
 </main>
-<script src="../assets/navigation.js?v=7" defer></script><script src="../assets/motion.js?v=8" defer></script></body></html>
+<script src="../assets/navigation-d1c3deafca31.js" defer></script><script src="../assets/motion-e681f9ad6fee.js" defer></script></body></html>
