@@ -2813,7 +2813,7 @@ main .line-arrow{display:inline-block;width:.84em;height:.84em;vertical-align:ba
 <script>;(()=>{const p=Object.getPrototypeOf(matchMedia('all'));if(p&&p.addListener&&!p.addEventListener){p.addEventListener=function(type,fn){if(type==='change')this.addListener(fn)}}})();
 </script>
 <link rel="stylesheet" href="assets/shared-1db0f6eaef73.css">
-<script src="assets/performance-cb935c8d96e8.js" defer></script>
+<script src="assets/performance-8edbabe0e0a4.js" defer></script>
 <style id="edition-depth">
 @layer shared {
   #editions.v-archive {
@@ -2874,7 +2874,7 @@ main .line-arrow{display:inline-block;width:.84em;height:.84em;vertical-align:ba
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/movement-6e634238d452.css">
+<link rel="stylesheet" href="assets/movement-ce2c711d7b84.css">
 <link rel="expect" href="#az-render-end" blocking="render">
 <style>
 body main .flow .faculty-card{position:relative;isolation:isolate}
@@ -2946,7 +2946,17 @@ body main .flow .faculty-profile:focus-visible{outline:3px solid var(--tone);out
  }
 }
 @keyframes az-shadow{0%,100%{translate:0 0}50%{translate:0 -1.44%}}
-</style></head>
+</style><script>
+(()=>{
+ const root=document.documentElement;
+ const quiet=matchMedia('(prefers-reduced-motion:reduce)');
+ if(quiet.matches || !('IntersectionObserver' in window))return;
+ if(!location.hash){
+  root.classList.add('reveal-ready');
+  window.azHomeTimer=setTimeout(()=>root.classList.remove('reveal-ready'),2400);
+ }
+})();
+</script></head>
 <body id="top" data-page="0"><style>
 html.silk-hold #hero :is(.ai,.sw,.sb,.ah3-ground),html.silk-hold #hero::after,html.silk-hold .brand-name .l>span,html.silk-hold #about .editor-line{animation-play-state:paused!important}
 html.silk-on #site-header{opacity:var(--silk-head,0)!important;transform:translateY(var(--silk-y,-100%))!important;transition:none!important}
@@ -3432,10 +3442,15 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
 </section>
 </main>
 <script>(() => {
+ clearTimeout(window.azHomeTimer);
  const items = [...document.querySelectorAll('[data-reveal-text],[data-reveal],[data-rv]')];
  let observer;
  const reveal = element => {
-   element.classList.add('is-in');
+   if(!element.classList.contains('is-in')){
+     element.setAttribute('data-home-entering','');
+     element.classList.add('is-in');
+     setTimeout(()=>element.removeAttribute('data-home-entering'),720);
+   }
    observer?.unobserve(element);
  };
  if ('IntersectionObserver' in window) {
@@ -3443,9 +3458,22 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
      entries.forEach(entry => {
        if (entry.isIntersecting) reveal(entry.target);
      });
-   }, {threshold:0,rootMargin:'0px 0px -24px 0px'});
+   }, {threshold:0});
+   const root=document.documentElement;
+   if(!root.classList.contains('reveal-ready')){
+     for(const el of items)if(el.getBoundingClientRect().top<innerHeight)el.classList.add('is-in');
+   }
+   root.classList.add('reveal-ready');
    items.forEach(element => observer.observe(element));
-   document.documentElement.classList.add('reveal-ready');
+   const photos=items.filter(el=>el.matches('.college-photo,.impact-photo'));
+   const warm=new IntersectionObserver(entries=>{
+     for(const e of entries)if(e.isIntersecting){
+       warm.unobserve(e.target);
+       const img=e.target.querySelector('img');
+       if(img)img.loading='eager';
+     }
+   },{rootMargin:'400px 0px'});
+   photos.forEach(el=>warm.observe(el));
  } else items.forEach(reveal);
  // A keyboard jump directly into a panel should reveal its content immediately.
  document.addEventListener('focusin', event => {
@@ -4006,5 +4034,5 @@ browseSlides(lettering, phrases.length, 0, (index, previous) => {
   document.querySelector('#sky-n').textContent = String(index + 1).padStart(2, '0');
 }, {interval:4000});
 
-})();</script><script src="assets/navigation-6c5640fd8bd3.js" defer></script><script src="assets/motion-f3ff146acedb.js" defer></script><span hidden id="az-render-end"></span></body>
+})();</script><script src="assets/navigation-6c5640fd8bd3.js" defer></script><script src="assets/motion-41b21daa25da.js" defer></script><span hidden id="az-render-end"></span></body>
 </html>
