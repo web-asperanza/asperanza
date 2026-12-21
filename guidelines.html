@@ -1,31 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <script>
 (()=>{
  const root=document.documentElement;
  if((navigator.deviceMemory>0&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2))root.dataset.renderMode='light';
  const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
- if(internal&&!location.hash){
+ // Carry only menu presentation state across an ordinary same-tab navigation.
+ try {
+  const key='asperanza.menu.v1',raw=sessionStorage.getItem(key);
+  if(raw){
+   sessionStorage.removeItem(key);
+   const state=JSON.parse(raw),age=Date.now()-state.time;
+   if(age>=0 && age<30000 && state.to===location.href &&
+      performance.getEntriesByType('navigation')[0]?.type==='navigate' &&
+      matchMedia('(max-width:900px) and (prefers-reduced-motion:no-preference)').matches){
+    window.azMenuReturn=state;
+    root.setAttribute('data-menu-return','');
+    window.azMenuTimer=setTimeout(()=>{
+     root.removeAttribute('data-menu-return');
+     document.getElementById('main-navigation')?.classList.remove('is-open');
+     document.querySelector('#site-header .menu-toggle')?.setAttribute('aria-expanded','false');
+     document.querySelector('#main-navigation .menu-origin')?.classList.remove('menu-origin');
+     delete window.azMenuReturn;
+    },2600);
+   }
+  }
+ } catch {} // Blocked tab storage leaves standard links and page transitions intact.
+ if(window.azMenuReturn||(internal&&!location.hash)){
   root.dataset.handoff='';root.dataset.teamEntry='';
   addEventListener('pageshow',()=>setTimeout(()=>delete root.dataset.handoff,650),{once:true});
  }
  function arrive(){
-  if(!internal||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(menuArrival||!internal||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   root.classList.add('az-arrival');
   setTimeout(()=>root.classList.remove('az-arrival'),500)
  }
  addEventListener('pageswap',e=>e.viewTransition?.ready.catch(()=>{}));
+ const menuArrival=!!window.azMenuReturn;
  if('onpagereveal' in window)addEventListener('pagereveal',e=>{
-  if(e.viewTransition)e.viewTransition.ready.catch(()=>{});
+  if(e.viewTransition){
+   e.viewTransition.ready.catch(()=>{});
+   if(menuArrival)e.viewTransition.skipTransition();
+  }
   else arrive()
  });
  else arrive()
 })();
 </script>
 
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <meta name="theme-color" content="#432478">
 <title>Rules and Guidelines for Student Volunteers | Asperanza</title>
 <link rel="canonical" href="https://asperanza.in/guidelines">
@@ -109,7 +134,7 @@ footer a{color:inherit}
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/movement-ce2c711d7b84.css">
+<link rel="stylesheet" href="assets/movement-6962d5b5686c.css">
 <link rel="expect" href="#az-render-end" blocking="render">
 <style>
 @property --az-scale{syntax:"<number>";inherits:false;initial-value:1}
@@ -156,7 +181,17 @@ footer a{color:inherit}
 <a href="/commerce/" style="--i:4"><span class="n" aria-hidden="true">05</span><span class="tw"><span class="t" data-t="Commerce">Commerce</span></span></a>
 <a href="/developers/" style="--i:5"><span class="n" aria-hidden="true">06</span><span class="tw"><span class="t" data-t="Developers">Developers</span></span></a>
 <a href="https://mesmampadcollege.edu.in/" target="_blank" rel="noopener noreferrer" style="--i:6"><span class="n" aria-hidden="true">07</span><span class="tw"><span class="t" data-t="MES Mampad College ↗">MES Mampad College ↗</span></span></a>
-</nav><button aria-controls="main-navigation" aria-expanded="false" aria-label="Menu" class="menu-toggle" type="button"><span class="mt-bars" aria-hidden="true"><i></i><i></i></span><span class="mt-label" aria-hidden="true"><b>Menu</b><b>Close</b></span></button></div><span class="hd-progress" aria-hidden="true"></span></header>
+</nav><button aria-controls="main-navigation" aria-expanded="false" aria-label="Menu" class="menu-toggle" type="button"><span class="mt-bars" aria-hidden="true"><i></i><i></i></span><span class="mt-label" aria-hidden="true"><b>Menu</b><b>Close</b></span></button></div><span class="hd-progress" aria-hidden="true"></span></header><script>(()=>{
+ const state=window.azMenuReturn;
+ if(!state)return;
+ const nav=document.getElementById('main-navigation');
+ nav.classList.add('is-open');
+ nav.style.setProperty('--az-phase',-(Number(state.phase)||0)%12000+'ms');
+ nav.scrollTop=Number(state.top)||0;
+ nav.querySelectorAll('a')[state.current]?.classList.add('menu-origin');
+ document.querySelector('#site-header .menu-toggle').setAttribute('aria-expanded','true');
+})();
+</script>
 <main id="main">
   <section class="hero" aria-labelledby="title">
     <div class="wrap split">
@@ -285,6 +320,6 @@ for(const img of document.querySelectorAll('main figure img')){
  if(img.complete&&!img.naturalWidth)missing();
 }
 </script>
-<script src="assets/navigation-6c5640fd8bd3.js" defer></script><script src="assets/motion-41b21daa25da.js" defer></script>
+<script src="assets/navigation-2ad4cd25fc9a.js" defer></script><script src="assets/motion-41b21daa25da.js" defer></script>
 <span hidden id="az-render-end"></span></body>
 </html>
