@@ -1,0 +1,63 @@
+/* Same-origin navigation. Ordinary links, browser history and scroll restoration stay native. */
+
+@media (prefers-reduced-motion:reduce){
+ @view-transition { navigation:none }
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
+}
+@media (prefers-reduced-motion:no-preference){
+ ::view-transition-group(root){animation-duration:.46s}
+ ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+ ::view-transition-old(root){animation:az-leave .46s cubic-bezier(.36,0,.2,1) both}
+ ::view-transition-new(root){animation:az-sweep .46s cubic-bezier(.63,.02,.24,1) both}
+ @keyframes az-leave {to{transform:translateY(-2%) scale(.982);opacity:.64}}
+ @keyframes az-sweep {
+  from{clip-path:ellipse(116% 0% at 32% 105%);transform:translateY(1.4%)}
+  to{clip-path:ellipse(150% 175% at 32% 105%);transform:translateY(0)}
+ }
+ html[data-render-mode=light]::view-transition-group(root){animation-duration:.24s}
+ html[data-render-mode=light]::view-transition-old(root){animation:none}
+ html[data-render-mode=light]::view-transition-new(root){animation:az-cross .24s ease-out both}
+ @keyframes az-cross{from{opacity:0}to{opacity:1}}
+ @keyframes az-arrival {from{opacity:.93;transform:translateY(2px)}to{opacity:1;transform:none}}
+ html.az-arrival main{animation:az-arrival .26s ease-out backwards}
+ /* The native dialog can release focus immediately while its surface settles. */
+ @supports (transition-behavior:allow-discrete){
+  dialog:is(.profile,.az-lightbox):not([open]){
+   transition:opacity .19s ease-in,translate .19s ease-in,scale .19s ease-in,display .2s allow-discrete,overlay .2s allow-discrete;
+   opacity:0;translate:0 9px;scale:.983;pointer-events:none
+  }
+  dialog.az-lightbox::backdrop{transition:opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete}
+  dialog.az-lightbox:not([open])::backdrop{opacity:0}
+  dialog.az-lightbox[open]{transition:opacity .24s ease-out,scale .26s ease-out}
+  @starting-style{
+   dialog.az-lightbox[open]{opacity:0;scale:.98}
+   dialog.az-lightbox[open]::backdrop{opacity:0}
+  }
+ }
+}
+@media print{
+ #silk-welcome{display:none!important}
+ html.silk-on :is(#hero .ah3-art,#site-header,#about,.brand-name,#main-navigation){opacity:1!important}
+ html.silk-on .brand-logo{visibility:visible!important}
+}
+@media (prefers-reduced-motion:no-preference){
+ html body#top #main [data-az-exit][style]:not(:focus-within){
+  opacity:var(--az-fade,1)!important;
+  scale:var(--az-scale,1);
+  transition-property:transform!important
+ }
+}
+
+html,body,body *{-webkit-tap-highlight-color:transparent!important}
+body :is(a,button,[role=button],[role=link]):focus-visible{outline:3px solid #9f79ee;outline-offset:3px}
+@layer shared {
+@media(max-width:900px){
+ html body #site-header #main-navigation.nav-links .t,
+ html body #site-header #main-navigation.nav-links .n{filter:none!important;transition:opacity .16s ease,transform .23s ease!important}
+ html body #site-header #main-navigation.nav-links:not(.is-open) .t{transform:translate3d(-16px,0,0) rotate(-1deg)!important;opacity:0!important}
+ html body #site-header #main-navigation.nav-links.is-open :is(.t,.n){opacity:1!important;transform:none!important;transition:opacity .27s ease,transform .46s cubic-bezier(.18,.82,.25,1)!important;transition-delay:calc(.18s + var(--i)*42ms)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body #site-header #main-navigation.nav-links:is(.is-open,:not(.is-open)) :is(.t,.n){transition:none!important}
+}
+}
