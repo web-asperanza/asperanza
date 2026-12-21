@@ -467,7 +467,7 @@
 <script>;(()=>{const p=Object.getPrototypeOf(matchMedia('all'));if(p&&p.addListener&&!p.addEventListener){p.addEventListener=function(type,fn){if(type==='change')this.addListener(fn)}}})();
 </script>
 <link rel="stylesheet" href="../assets/shared-1db0f6eaef73.css">
-<script src="../assets/performance-cb935c8d96e8.js" defer></script>
+<script src="../assets/performance-8edbabe0e0a4.js" defer></script>
 
 <script>
   // Arm the entrance before the first paint. Fail open if initialisation is interrupted.
@@ -487,7 +487,7 @@
  }
 }
 </style>
-<link rel="stylesheet" href="../assets/movement-6e634238d452.css">
+<link rel="stylesheet" href="../assets/movement-ce2c711d7b84.css">
 <link rel="expect" href="#az-render-end" blocking="render">
 <style>
 @property --az-scale{syntax:"<number>";inherits:false;initial-value:1}
@@ -1060,7 +1060,8 @@
         button.addEventListener('focus', () => settle(button));
       }
       search.addEventListener('input',settleAll);
-      // Fail open if an observer stops delivering entries.
+      // The startup fallback must not expose cards still awaiting their first entrance.
+      clearTimeout(window.cardFallback);
     }
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) { settleAll(); stopMotion(); }
@@ -1164,5 +1165,5 @@
     }
     window.addEventListener('hashchange', openLinkedProfile);
     openLinkedProfile();
-  </script><script src="../assets/navigation-6c5640fd8bd3.js" defer></script><script src="../assets/motion-f3ff146acedb.js" defer></script><span hidden id="az-render-end"></span></body>
+  </script><script src="../assets/navigation-6c5640fd8bd3.js" defer></script><script src="../assets/motion-41b21daa25da.js" defer></script><span hidden id="az-render-end"></span></body>
 </html>
