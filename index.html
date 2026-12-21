@@ -2878,7 +2878,7 @@ main .line-arrow{display:inline-block;width:.84em;height:.84em;vertical-align:ba
 <link rel="expect" href="#az-render-end" blocking="render">
 <style>
 body main .flow .faculty-card{position:relative;isolation:isolate}
-body main .flow .faculty-card :is(.faculty-initials,.faculty-avatar){position:relative;overflow:hidden}
+#faculty .flow .faculty-card > .faculty-avatar{position:relative;overflow:hidden}
 body main .flow .faculty-card img.faculty-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:50%;pointer-events:none;background:#f3eff8;opacity:0;transition:opacity .22s ease}
 body main .flow .faculty-card img.faculty-photo.loaded{opacity:1}
 body main .flow .faculty-card a.faculty-profile{position:absolute;inset:0;z-index:3;border-radius:inherit;cursor:pointer;text-decoration:none;color:inherit}
