@@ -7,6 +7,10 @@
  const root=document.documentElement;
  if((navigator.deviceMemory>0&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2))root.dataset.renderMode='light';
  const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
+ if(internal&&!location.hash){
+  root.dataset.handoff='';root.dataset.teamEntry='';
+  addEventListener('pageshow',()=>setTimeout(()=>delete root.dataset.handoff,650),{once:true});
+ }
  function arrive(){
   if(!internal||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   root.classList.add('az-arrival');
@@ -14,10 +18,10 @@
  }
  addEventListener('pageswap',e=>e.viewTransition?.ready.catch(()=>{}));
  if('onpagereveal' in window)addEventListener('pagereveal',e=>{
-  if(e.viewTransition)e.viewTransition.ready.catch(arrive);
+  if(e.viewTransition)e.viewTransition.ready.catch(()=>{});
   else arrive()
  });
- else document.addEventListener('DOMContentLoaded',arrive,{once:true})
+ else arrive()
 })();
 </script>
 
@@ -483,7 +487,8 @@
  }
 }
 </style>
-<link rel="stylesheet" href="../assets/movement-582eda050a6f.css">
+<link rel="stylesheet" href="../assets/movement-6e634238d452.css">
+<link rel="expect" href="#az-render-end" blocking="render">
 </head>
 <body id="top" data-page="6">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1125,5 +1130,5 @@
     }
     window.addEventListener('hashchange', openLinkedProfile);
     openLinkedProfile();
-  </script><script src="../assets/navigation-d1c3deafca31.js" defer></script><script src="../assets/motion-e681f9ad6fee.js" defer></script></body>
+  </script><script src="../assets/navigation-3920acc8c87e.js" defer></script><script src="../assets/motion-f3ff146acedb.js" defer></script><span hidden id="az-render-end"></span></body>
 </html>
