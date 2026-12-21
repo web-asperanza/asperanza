@@ -42,7 +42,7 @@
 <script>;(()=>{const p=Object.getPrototypeOf(matchMedia('all'));if(p&&p.addListener&&!p.addEventListener){p.addEventListener=function(type,fn){if(type==='change')this.addListener(fn)}}})();
 </script>
 <link rel="stylesheet" href="../assets/shared-1db0f6eaef73.css">
-<script src="../assets/performance-3e0555ac0a4b.js" defer></script>
+<script src="../assets/performance-cb935c8d96e8.js" defer></script>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -186,7 +186,41 @@ body[data-page="9"]{--ink:#211534;--tone:#6541b3;--dark:#38216a;--wash:#f2edfc;-
 @media(min-width:761px) and (max-width:1050px){#dev .card-name{font-size:clamp(17px,2.2vw,23px)!important}.dev-card .identity{padding-inline:4px}.open-icon{width:32px;height:32px;margin-right:0}}
 html[data-team-entry] .dev-card{animation-name:team-arrive}
 @keyframes team-arrive{from{opacity:.92;translate:0 4px}}
-</style></head>
+</style><style>
+@property --az-scale{syntax:"<number>";inherits:false;initial-value:1}
+@property --az-fade{syntax:"<number>";inherits:false;initial-value:1}
+@layer shared{
+ @media(max-width:900px) and (prefers-reduced-motion:no-preference){
+  html body #site-header #main-navigation.is-open::before{
+   inset:0 auto 0 0;width:300%;background-size:100% 300%;background-position:center;
+   animation:az-menu-drift 12s ease-in-out infinite
+  }
+ }
+}
+@keyframes az-menu-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-66.66667%,0,0)}}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:scroll(root)){
+ @keyframes az-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ #site-header .hd-progress,#page-progress-bar{animation:az-progress auto linear both;animation-timeline:scroll(root)}
+}}
+</style>
+<script>
+(()=>{
+ // All scroll-linked measurements run before the frame's style changes.
+ const jobs=new Set();
+ let frame=0;
+ function flush(t){
+   frame=0;
+   const batch=Array.from(jobs),writes=[];
+   jobs.clear();
+   for(const read of batch){
+     try{const write=read(t);if(typeof write==='function')writes.push(write)}catch(e){console.error(e)}
+   }
+   for(const write of writes){try{write()}catch(e){console.error(e)}}
+ }
+ window.azFrame=read=>{jobs.add(read);return frame||(frame=requestAnimationFrame(flush))};
+})();
+</script>
+</head>
 <body data-page="9" id="top"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" id="site-header"><div class="container nav-row"><a aria-label="Asperanza home" class="brand" href="/"><img alt="" class="brand-logo" height="42" src="../assets/images/asperanza-logo.webp" width="42" style="background:#1c113e!important;object-fit:contain"><span class="brand-copy"><span class="brand-name" aria-label="ASPERANZA"><span class="l" style="--i:0"><span data-c="A">A</span></span><span class="l" style="--i:1"><span data-c="S">S</span></span><span class="l" style="--i:2"><span data-c="P">P</span></span><span class="l" style="--i:3"><span data-c="E">E</span></span><span class="l" style="--i:4"><span data-c="R">R</span></span><span class="l" style="--i:5"><span data-c="A">A</span></span><span class="l" style="--i:6"><span data-c="N">N</span></span><span class="l" style="--i:7"><span data-c="Z">Z</span></span><span class="l" style="--i:8"><span data-c="A">A</span></span></span></span></a><nav aria-label="Main navigation" class="nav-links" id="main-navigation"><span class="nav-pill" aria-hidden="true"></span>
 <a href="/" style="--i:0"><span class="n" aria-hidden="true">01</span><span class="tw"><span class="t" data-t="Home">Home</span></span></a>
@@ -277,7 +311,7 @@ html[data-team-entry] .dev-card{animation-name:team-arrive}
   <div class="dialog-bottom"><span class="count"></span><button type="button" class="switch">Next <strong></strong> <span aria-hidden="true">→</span></button></div>
  </div>
 </dialog>
-<script src="../assets/navigation-3920acc8c87e.js" defer></script><script src="../assets/motion-f3ff146acedb.js" defer></script>
+<script src="../assets/navigation-6c5640fd8bd3.js" defer></script><script src="../assets/motion-f3ff146acedb.js" defer></script>
 <script>(()=>{
  const cards=[...document.querySelectorAll('.dev-card')], panel=document.querySelector('#spotlight');
  if(!panel.showModal) return;
