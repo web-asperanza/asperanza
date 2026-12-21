@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+(()=>{
+ const root=document.documentElement;
+ if((navigator.deviceMemory>0&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2))root.dataset.renderMode='light';
+ const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
+ function arrive(){
+  if(!internal||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  root.classList.add('az-arrival');
+  setTimeout(()=>root.classList.remove('az-arrival'),500)
+ }
+ addEventListener('pageswap',e=>e.viewTransition?.ready.catch(()=>{}));
+ if('onpagereveal' in window)addEventListener('pagereveal',e=>{
+  if(e.viewTransition)e.viewTransition.ready.catch(arrive);
+  else arrive()
+ });
+ else document.addEventListener('DOMContentLoaded',arrive,{once:true})
+})();
+</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfafd">
   <meta name="description" content="Meet the entrepreneurs of Asperanza 2026 at MES Mampad College. Explore their products and get in touch directly.">
@@ -22,7 +41,7 @@
 <meta name="twitter:description" content="Meet the entrepreneurs of Asperanza 2026 at MES Mampad College. Explore their products and get in touch directly.">
 <meta name="twitter:image" content="https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?tr=w-1200,h-630,f-jpg,q-85">
 <meta name="twitter:image:alt" content="The Asperanza community on stage at MES Mampad College">
-<link rel="preload" href="../assets/familjengrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/familjengrotesk-a238feb74ad8.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://ik.imagekit.io">
   
   
@@ -441,11 +460,11 @@
   </style>
 
 
-<link rel="stylesheet" href="../assets/navigation.css">
-<link rel="stylesheet" href="../assets/contact.css">
-<link rel="stylesheet" href="../assets/rhythm.css">
-<link rel="stylesheet" href="../assets/finish.css?v=8">
-<style>[data-az-pending]:not(:focus-within){opacity:0}</style>
+<script>;(()=>{const p=Object.getPrototypeOf(matchMedia('all'));if(p&&p.addListener&&!p.addEventListener){p.addEventListener=function(type,fn){if(type==='change')this.addListener(fn)}}})();
+</script>
+<link rel="stylesheet" href="../assets/shared-1db0f6eaef73.css">
+<script src="../assets/performance-3e0555ac0a4b.js" defer></script>
+
 <script>
   // Arm the entrance before the first paint. Fail open if initialisation is interrupted.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -464,6 +483,7 @@
  }
 }
 </style>
+<link rel="stylesheet" href="../assets/movement-582eda050a6f.css">
 </head>
 <body id="top" data-page="6">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -910,6 +930,13 @@
     };
 
     const dialog = document.querySelector('#profile');
+    if(!dialog.showModal){
+      dialog.style.cssText="position:fixed;inset:0;z-index:999;margin:auto";
+      if(!('open' in dialog))Object.defineProperty(dialog,'open',{get(){return this.hasAttribute('open')}});
+      dialog.close=()=>{dialog.removeAttribute('open');dialog.dispatchEvent(new Event('close'))};
+      dialog.addEventListener('keydown',e=>{if(e.key==='Escape')dialog.close()});
+      dialog.querySelector('form').onsubmit=e=>{e.preventDefault();dialog.close()};
+    }
     const profileName = document.querySelector('#profile-name');
     const profilePhoto = document.querySelector('#profile-photo');
     const profileLocation = document.querySelector('#profile-location');
@@ -929,10 +956,10 @@
     let current;
 
     function filterGallery() {
-      const query = search.value.trim().toLowerCase().replaceAll('.', '');
+      const query = search.value.trim().toLowerCase().split('.').join('');
       matches = portraits.filter(portrait => {
         const {name, product, location} = profiles[portrait.dataset.profile];
-        const terms = [name, product, location].join(' ').toLowerCase().replaceAll('.', '');
+        const terms = [name, product, location].join(' ').toLowerCase().split('.').join('');
         const visible = query.split(/\s+/).every(word => terms.includes(word));
         portrait.parentElement.hidden = !visible;
         return visible;
@@ -994,7 +1021,7 @@
         button.addEventListener('focus', () => settle(button));
       }
       search.addEventListener('input',settleAll);
-      clearTimeout(window.cardFallback);
+      // Fail open if an observer stops delivering entries.
     }
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) { settleAll(); stopMotion(); }
@@ -1026,7 +1053,7 @@
         contactNote.textContent = '';
 
         const opening = !dialog.open;
-        if (opening) dialog.showModal();
+        if (opening) {if(dialog.showModal)dialog.showModal();else {dialog.setAttribute('open','');dialog.querySelector('button').focus()}}
         dialog.scrollTop = 0;
         const first = !profilesSeen.has(portrait);
         profilesSeen.add(portrait);
@@ -1098,5 +1125,5 @@
     }
     window.addEventListener('hashchange', openLinkedProfile);
     openLinkedProfile();
-  </script><script src="../assets/navigation.js?v=7" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
+  </script><script src="../assets/navigation-d1c3deafca31.js" defer></script><script src="../assets/motion-e681f9ad6fee.js" defer></script></body>
 </html>
