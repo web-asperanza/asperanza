@@ -548,7 +548,39 @@
  window.azFrame=read=>{jobs.add(read);return frame||(frame=requestAnimationFrame(flush))};
 })();
 </script>
-</head>
+<style>
+.ambassador[hidden]{display:none!important}
+.ambassador{max-width:1000px;margin:clamp(26px,4vw,48px) auto 32px}
+.ambassador .portrait-button{display:flex;align-items:center;gap:6%;position:relative;isolation:isolate;text-align:left;border:0;background:none;width:100%;padding:0 6% 0 5%;color:#28173f;cursor:pointer;font:inherit;border-radius:30px}
+.ambassador button:before{content:"";position:absolute;inset:12% 0 0;background:#f1ebfa;border-radius:30px;z-index:-2}
+.ambassador button:focus-visible{outline:3px solid var(--violet);outline-offset:5px}
+.amb-art{position:relative;width:32%;flex:none;align-self:end;isolation:isolate}
+.amb-art:before{content:"";position:absolute;inset:0 0 0;background:#dfcff7;border-radius:50% 50% 0 0 / 42% 42% 0 0;z-index:-1}
+.amb-art img{display:block;width:100%;height:auto;aspect-ratio:1122/1402;object-fit:contain;border-radius:50% 50% 0 0 / 42% 42% 0 0}
+.amb-copy{display:block;padding:8% 0 4%;flex:1}
+.amb-copy .eyebrow{margin:0 0 14px;letter-spacing:.14em;font-size:12px}
+.amb-name{display:block;font:600 clamp(36px,4.7vw,66px)/1 var(--sans);letter-spacing:-.055em}
+.amb-name em{font:italic 400 1.08em/1 var(--serif);color:var(--deep);letter-spacing:-.025em}
+.amb-text{display:block;margin-top:18px;max-width:45ch;font:400 clamp(16px,1.4vw,19px)/1.5 var(--sans);color:#51465f}
+.amb-art .sparkle{color:#7644b7;position:absolute;top:18%;right:0;width:11%}
+@media(max-width:700px){
+.ambassador{max-width:430px;margin:24px auto}
+.ambassador .portrait-button{flex-direction:column;text-align:center;padding:0 18px 25px}
+.ambassador button:before{inset:18% 0 0;border-radius:24px}
+.amb-art{width:50%;max-width:166px;align-self:center;overflow:hidden;border-radius:100px}
+.amb-art img{aspect-ratio:1/1.14;object-fit:cover;object-position:top}
+.amb-art .sparkle{display:none}
+.amb-copy{padding:20px 0 0}
+.amb-name{font-size:clamp(30px,9vw,40px)}
+.amb-copy .eyebrow{font-size:10px;margin-bottom:10px}
+.amb-text{font-size:15px;margin:12px auto 0;max-width:34ch}
+}
+.showcase .ambassador button,.showcase .ambassador button *{white-space:normal!important;min-width:0}
+.showcase .ambassador button .amb-name{font-size:clamp(30px,5vw,62px)!important;line-height:1.08!important}
+.showcase .ambassador button .amb-name em{font-size:1.08em!important}
+.showcase .ambassador button .amb-text{font-size:clamp(15px,1.4vw,19px)!important;line-height:1.5!important}
+.amb-copy{max-width:100%}
+</style></head>
 <body id="top" data-page="6">
   <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" id="site-header"><div class="container nav-row"><a aria-label="Asperanza home" class="brand" href="/"><img alt="" class="brand-logo" height="42" src="../assets/images/asperanza-logo.webp" width="42" style="background:#1c113e!important;object-fit:contain"><span class="brand-copy"><span class="brand-name" aria-label="ASPERANZA"><span class="l" style="--i:0"><span data-c="A">A</span></span><span class="l" style="--i:1"><span data-c="S">S</span></span><span class="l" style="--i:2"><span data-c="P">P</span></span><span class="l" style="--i:3"><span data-c="E">E</span></span><span class="l" style="--i:4"><span data-c="R">R</span></span><span class="l" style="--i:5"><span data-c="A">A</span></span><span class="l" style="--i:6"><span data-c="N">N</span></span><span class="l" style="--i:7"><span data-c="Z">Z</span></span><span class="l" style="--i:8"><span data-c="A">A</span></span></span></span></a><nav aria-label="Main navigation" class="nav-links" id="main-navigation"><span class="nav-pill" aria-hidden="true"></span>
@@ -575,7 +607,14 @@
       <div class="intro">
         <p class="eyebrow"><span class="sparkle" aria-hidden="true"></span> Asperanza 2026</p>
         <h1 id="page-title">Meet our <em>entrepreneurs</em></h1>
-        <p class="hint">Select a portrait to see products and contact details.</p>
+        <div class="ambassador">
+          <button type="button" class="portrait-button" id="p-1bc726cbd299406d" data-profile="p-1bc726cbd299406d" aria-haspopup="dialog" aria-label="View Rasheed Mampad’s profile, Brand Ambassador">
+            <span class="amb-art"><img fetchpriority="high" src="https://ik.imagekit.io/asperanza/entrepreneurs/Portraits/batch3-07-white-shirt.webp?tr=w-640,q-85" alt="" width="1122" height="1402" decoding="async"><span class="sparkle" aria-hidden="true"></span></span>
+            <span class="amb-copy"><span class="eyebrow"><span class="sparkle" aria-hidden="true"></span>Brand Ambassador</span>
+            <strong class="amb-name" style="font-size:clamp(30px,5vw,62px)!important;line-height:1.08!important">Rasheed <em style="font-size:1.08em!important">Mampad</em></strong><span class="amb-text">Rasheed connects entrepreneurs with the Asperanza team and helps guide the programme, from the first conversations to the day of the expo.</span></span>
+          </button>
+        </div>
+        <p class="hint">Select an entrepreneur’s portrait to see products and contact details.</p>
       <label class="search">
         <span class="lens" aria-hidden="true"></span>
         <input type="search" placeholder="Search profiles" aria-label="Search by name, product or place" id="search">
@@ -631,12 +670,7 @@
             <span class="plus" aria-hidden="true"></span>
           <strong class="profile-label">Shabana Asmi N.</strong></button>
         </li>
-        <li style="--order: 8">
-          <button class="portrait-button" type="button" data-profile="p-1bc726cbd299406d" aria-label="View Rasheed Mampad’s profile" aria-haspopup="dialog" id="p-1bc726cbd299406d">
-            <span class="photo"><img loading="lazy" src="https://ik.imagekit.io/asperanza/entrepreneurs/Portraits/batch3-07-white-shirt.webp?tr=w-640,q-85" alt="" width="1122" height="1402" decoding="async"></span>
-            <span class="plus" aria-hidden="true"></span>
-          <strong class="profile-label">Rasheed Mampad</strong></button>
-        </li>
+
         <li style="--order: 9">
           <button class="portrait-button" type="button" data-profile="p-7873d4969dd38898" aria-label="View Nusrath Vazhikkadavu’s profile" aria-haspopup="dialog" id="p-7873d4969dd38898">
             <span class="photo"><img loading="lazy" src="https://ik.imagekit.io/asperanza/entrepreneurs/Portraits/batch3-02-blue-floral-outfit.webp?tr=w-640,q-85" alt="" width="1122" height="1402" decoding="async"></span>
@@ -872,7 +906,8 @@
       "p-1bc726cbd299406d": {
             "name": "Rasheed Mampad",
             "location": "",
-            "product": "Brand Ambassador",
+            "role": "Brand Ambassador",
+            "description": "Rasheed connects entrepreneurs with the Asperanza team and helps guide the programme, from the first conversations to the day of the expo.",
             "phone": ""
       },
       "p-7873d4969dd38898": {
@@ -1032,8 +1067,8 @@
     function filterGallery() {
       const query = search.value.trim().toLowerCase().split('.').join('');
       matches = portraits.filter(portrait => {
-        const {name, product, location} = profiles[portrait.dataset.profile];
-        const terms = [name, product, location].join(' ').toLowerCase().split('.').join('');
+        const {name, product, location, role} = profiles[portrait.dataset.profile];
+        const terms = [name, product, location, role].join(' ').toLowerCase().split('.').join('');
         const visible = query.split(/\s+/).every(word => terms.includes(word));
         portrait.parentElement.hidden = !visible;
         return visible;
@@ -1109,12 +1144,14 @@
         current = matches.indexOf(portrait);
         navigation.style.display = matches.length > 1 ? 'flex' : 'none';
         document.querySelector('#position').textContent = (current + 1) + ' / ' + matches.length;
-        const { name, location, product, phone } = profiles[portrait.dataset.profile];
+        const { name, location, product, phone, role, description } = profiles[portrait.dataset.profile];
         profileName.textContent = name;
         profilePhoto.src = portrait.querySelector('img').currentSrc || portrait.querySelector('img').src;
         profileLocation.textContent = location;
         profileLocation.hidden = !location;
-        profileProduct.textContent = product || 'Product details coming soon';
+        profileProduct.previousElementSibling.textContent = role || 'What they sell';
+        profileProduct.style.cssText = role ? 'font-size:1.05rem;font-weight:400;line-height:1.5' : '';
+        profileProduct.textContent = description || product || 'Product details coming soon';
         profileContact.hidden = !phone;
         if (phone) {
           profileContact.href = `tel:${phone}`;
